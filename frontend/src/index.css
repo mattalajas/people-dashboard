@@ -48,6 +48,13 @@ body {
   color: #6d645b;
 }
 
+.department-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
 .board {
   display: grid;
   gap: 2.25rem;

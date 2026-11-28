@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { DepartmentPage } from "./DepartmentPage";
 import type { DepartmentView } from "./types";
 
+type DepartmentsPayload = {
+  departments: DepartmentView[];
+};
+
 export function App() {
-  const [view, setView] = useState<DepartmentView | null>(null);
+  const [views, setViews] = useState<DepartmentView[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -13,10 +17,13 @@ export function App() {
         if (!response.ok) {
           throw new Error("Could not load the department");
         }
-        return response.json() as Promise<DepartmentView>;
+        return response.json() as Promise<DepartmentsPayload>;
       })
       .then((payload) => {
-        setView(payload);
+        if (!Array.isArray(payload.departments)) {
+          throw new Error("Could not load the department");
+        }
+        setViews(payload.departments);
       })
       .catch((reason: unknown) => {
         if (reason instanceof DOMException && reason.name === "AbortError") {
@@ -34,12 +41,12 @@ export function App() {
       </main>
     );
   }
-  if (!view) {
+  if (!views) {
     return (
       <main className="page">
         <p>Loading the department…</p>
       </main>
     );
   }
-  return <DepartmentPage view={view} />;
+  return <DepartmentPage views={views} />;
 }

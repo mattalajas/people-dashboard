@@ -29,6 +29,8 @@ class RatingChange:
 
 @dataclass(frozen=True)
 class SelfReview:
+    craft_rating: Band
+    culture_rating: Band
     craft: str
     culture: str
     whats_next: str

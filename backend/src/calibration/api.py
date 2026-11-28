@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from calibration.store import engineering_cycle
+from calibration.store import engineering_cycle, sales_cycle
 from calibration.view import department_view_json
 
 
@@ -21,7 +21,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0] != "/api/department":
             self.send_error(404)
             return
-        body = json.dumps(department_view_json(engineering_cycle())).encode()
+        body = json.dumps(
+            {
+                "departments": [
+                    department_view_json(engineering_cycle()),
+                    department_view_json(sales_cycle()),
+                ]
+            }
+        ).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

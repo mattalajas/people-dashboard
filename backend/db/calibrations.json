@@ -169,5 +169,76 @@
     "manager_id": "manager-product",
     "group_reviews": [],
     "Ai_review": null
+  },
+  {
+    "_id": "calibration-sales",
+    "manager_id": "manager-sales",
+    "group_reviews": [],
+    "Ai_review": null
+  },
+  {
+    "_id": "calibration-enterprise",
+    "manager_id": "manager-enterprise",
+    "group_reviews": [
+      {
+        "User_review_id": "user-review-enterprise-1",
+        "Manager_review_id": "manager-review-enterprise-1"
+      },
+      {
+        "User_review_id": "user-review-enterprise-2",
+        "Manager_review_id": "manager-review-enterprise-2"
+      },
+      {
+        "User_review_id": "user-review-enterprise-3",
+        "Manager_review_id": "manager-review-enterprise-3"
+      },
+      {
+        "User_review_id": "user-review-enterprise-4",
+        "Manager_review_id": "manager-review-enterprise-4"
+      },
+      {
+        "User_review_id": "user-review-enterprise-5",
+        "Manager_review_id": "manager-review-enterprise-5"
+      }
+    ],
+    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites carrying the renewal and holding the commercial line with the customer."
+  },
+  {
+    "_id": "calibration-mid-market",
+    "manager_id": "manager-mid-market",
+    "group_reviews": [
+      {
+        "User_review_id": "user-review-mid-1",
+        "Manager_review_id": "manager-review-mid-1"
+      },
+      {
+        "User_review_id": "user-review-mid-2",
+        "Manager_review_id": "manager-review-mid-2"
+      },
+      {
+        "User_review_id": "user-review-mid-3",
+        "Manager_review_id": "manager-review-mid-3"
+      }
+    ],
+    "Ai_review": null
+  },
+  {
+    "_id": "calibration-partnerships",
+    "manager_id": "manager-partnerships",
+    "group_reviews": [
+      {
+        "User_review_id": "user-review-partner-1",
+        "Manager_review_id": "manager-review-partner-1"
+      },
+      {
+        "User_review_id": "user-review-partner-2",
+        "Manager_review_id": "manager-review-partner-2"
+      },
+      {
+        "User_review_id": "user-review-partner-3",
+        "Manager_review_id": "manager-review-partner-3"
+      }
+    ],
+    "Ai_review": null
   }
 ]

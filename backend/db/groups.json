@@ -111,5 +111,51 @@
     "parent_id": "group-division",
     "manager_id": "manager-product",
     "member_ids": []
+  },
+  {
+    "_id": "group-sales",
+    "name": "Sales",
+    "session": "open",
+    "parent_id": null,
+    "member_ids": [],
+    "manager_id": "manager-sales"
+  },
+  {
+    "_id": "group-enterprise",
+    "name": "Enterprise",
+    "session": "closed",
+    "parent_id": "group-sales",
+    "manager_id": "manager-enterprise",
+    "member_ids": [
+      "enterprise-1",
+      "enterprise-2",
+      "enterprise-3",
+      "enterprise-4",
+      "enterprise-5"
+    ]
+  },
+  {
+    "_id": "group-mid-market",
+    "name": "Mid-market",
+    "session": "closed",
+    "parent_id": "group-sales",
+    "manager_id": "manager-mid-market",
+    "member_ids": [
+      "mid-1",
+      "mid-2",
+      "mid-3"
+    ]
+  },
+  {
+    "_id": "group-partnerships",
+    "name": "Partnerships",
+    "session": "closed",
+    "parent_id": "group-sales",
+    "manager_id": "manager-partnerships",
+    "member_ids": [
+      "partner-1",
+      "partner-2",
+      "partner-3"
+    ]
   }
 ]

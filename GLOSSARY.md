@@ -27,15 +27,15 @@ The Craft **Rating**, the Culture **Rating**, and a written justification for ea
 _Avoid_: Manager review, score
 
 **Self review**:
-The employee's written craft, culture, and what's next. It has no **Rating**.
+The employee's Craft **Rating**, Culture **Rating**, and written craft, culture, and what's next.
 _Avoid_: User review
 
 **Rating**:
-One of Below, Developing, Strong, Exceeding, or Exceptional. A **Manager assessment** has one **Rating** for Craft and one for Culture.
+One of Below, Developing, Strong, Exceeding, or Exceptional. A **Manager assessment** has one **Rating** for Craft and one for Culture. A **Self review** has one **Rating** for Craft and one for Culture.
 _Avoid_: Score, grade
 
 **Spread**:
-The **Group**'s aggregated rating: the unnamed distribution of **Ratings** across the five bands. Each person in it contributes a Craft **Rating** and a Culture **Rating**.
+The **Group**'s aggregated rating: the unnamed distribution of **Ratings** across the five bands. Each person in it contributes four **Ratings**: Craft and Culture from the **Manager assessment**, and Craft and Culture from the **Self review**.
 _Avoid_: Average, mean, overall score
 
 **Hidden spread**:
@@ -43,7 +43,7 @@ A **Spread** whose histogram is not drawn, because that **Spread** contains fewe
 _Avoid_: Suppressed team, private group
 
 **Person line**:
-A person shown on their leaf **Group**: both **Ratings**, both justifications, and their **Self review**, with no name. A parent **Group** does not repeat it.
+A person shown on their leaf **Group**, with no name: the **Manager assessment** and the **Self review**. A parent **Group** does not repeat it.
 _Avoid_: Row, employee card, name
 
 **Rollup**:

@@ -224,5 +224,99 @@
     "manager_id": "manager-support",
     "Team": "Support",
     "Department": "Support"
+  },
+  {
+    "_id": "manager-sales",
+    "Name": "Taylor Brooks",
+    "manager_id": null,
+    "Team": null,
+    "Department": "Sales"
+  },
+  {
+    "_id": "manager-enterprise",
+    "Name": "Robin Blake",
+    "manager_id": "manager-sales",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "manager-mid-market",
+    "Name": "Jamie Cho",
+    "manager_id": "manager-sales",
+    "Team": "Mid-market",
+    "Department": "Sales"
+  },
+  {
+    "_id": "manager-partnerships",
+    "Name": "Noah Ibarra",
+    "manager_id": "manager-sales",
+    "Team": "Partnerships",
+    "Department": "Sales"
+  },
+  {
+    "_id": "enterprise-1",
+    "manager_id": "manager-enterprise",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "enterprise-2",
+    "manager_id": "manager-enterprise",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "enterprise-3",
+    "manager_id": "manager-enterprise",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "enterprise-4",
+    "manager_id": "manager-enterprise",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "enterprise-5",
+    "manager_id": "manager-enterprise",
+    "Team": "Enterprise",
+    "Department": "Sales"
+  },
+  {
+    "_id": "mid-1",
+    "manager_id": "manager-mid-market",
+    "Team": "Mid-market",
+    "Department": "Sales"
+  },
+  {
+    "_id": "mid-2",
+    "manager_id": "manager-mid-market",
+    "Team": "Mid-market",
+    "Department": "Sales"
+  },
+  {
+    "_id": "mid-3",
+    "manager_id": "manager-mid-market",
+    "Team": "Mid-market",
+    "Department": "Sales"
+  },
+  {
+    "_id": "partner-1",
+    "manager_id": "manager-partnerships",
+    "Team": "Partnerships",
+    "Department": "Sales"
+  },
+  {
+    "_id": "partner-2",
+    "manager_id": "manager-partnerships",
+    "Team": "Partnerships",
+    "Department": "Sales"
+  },
+  {
+    "_id": "partner-3",
+    "manager_id": "manager-partnerships",
+    "Team": "Partnerships",
+    "Department": "Sales"
   }
 ]

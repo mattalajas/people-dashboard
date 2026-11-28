@@ -10,14 +10,16 @@ type AppliedHistory = {
 };
 
 type DepartmentPageProps = {
-  view: DepartmentView;
+  views: DepartmentView[];
 };
 
-export function DepartmentPage({ view }: DepartmentPageProps) {
+export function DepartmentPage({ views }: DepartmentPageProps) {
+  const [departmentName, setDepartmentName] = useState(views[0]?.department.name ?? null);
   const [openHistories, setOpenHistories] = useState<string[]>([]);
-  const [selectedTeam, setSelectedTeam] = useState(view.groups[0]?.name ?? null);
+  const [selectedTeam, setSelectedTeam] = useState(views[0]?.groups[0]?.name ?? null);
   const [applied, setApplied] = useState<AppliedHistory[]>([]);
-  const team = view.groups.find((group) => group.name === selectedTeam) ?? null;
+  const view = views.find((item) => item.department.name === departmentName) ?? views[0];
+  const team = view ? (view.groups.find((group) => group.name === selectedTeam) ?? null) : null;
 
   function toggleHistory(id: string) {
     setOpenHistories((current) =>
@@ -33,9 +35,33 @@ export function DepartmentPage({ view }: DepartmentPageProps) {
     );
   }
 
+  if (!view) {
+    return null;
+  }
+
   return (
     <main className="page">
       <p className="eyebrow">Calibration</p>
+      {views.length > 1 ? (
+        <div className="department-switcher" role="group" aria-label="Departments">
+          {views.map((item) => (
+            <button
+              key={item.department.name}
+              type="button"
+              className="team-button"
+              aria-pressed={item.department.name === view.department.name}
+              onClick={() => {
+                setDepartmentName(item.department.name);
+                setSelectedTeam(item.groups[0]?.name ?? null);
+                setOpenHistories([]);
+                setApplied([]);
+              }}
+            >
+              {item.department.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
       <div className="board">
         <GroupSection
           group={view.department}
@@ -313,14 +339,6 @@ function PersonLineCard({
       <div className="review-header">
         <div className="review-identity">
           <p className="employee-label">{employeeLabel}</p>
-          <p className="review-ratings">
-            <span>
-              Craft: <span className={bandClass(line.craftRating)}>{line.craftRating}</span>
-            </span>
-            <span>
-              Culture: <span className={bandClass(line.cultureRating)}>{line.cultureRating}</span>
-            </span>
-          </p>
         </div>
         <div className="review-actions">
           {line.ratingChanges.length > 0 ? (
@@ -365,7 +383,13 @@ function PersonLineCard({
           <section className="self-review" aria-label="Self review">
             <h3>Self review</h3>
             <p>
+              <span className="field-label">Craft rating:</span> {line.selfReview.craftRating}
+            </p>
+            <p>
               <span className="field-label">Craft:</span> {line.selfReview.craft}
+            </p>
+            <p>
+              <span className="field-label">Culture rating:</span> {line.selfReview.cultureRating}
             </p>
             <p>
               <span className="field-label">Culture:</span> {line.selfReview.culture}
@@ -393,10 +417,6 @@ function PersonLineCard({
       ) : null}
     </article>
   );
-}
-
-function bandClass(band: Band): string {
-  return `band-value band-${band.toLowerCase()}`;
 }
 
 function formatChangedAt(value: string): string {
@@ -540,14 +560,13 @@ function shareFromLines(lines: PersonLine[], applied: AppliedHistory[]): number 
     const override = applied.find((item) => item.personId === line.id);
     const craft = override ? override.previousCraft : line.craftRating;
     const culture = override ? override.previousCulture : line.cultureRating;
-    if (craft === "Exceeding" || craft === "Exceptional") {
-      high += 1;
-    }
-    if (culture === "Exceeding" || culture === "Exceptional") {
-      high += 1;
+    for (const rating of [craft, culture, line.selfReview.craftRating, line.selfReview.cultureRating]) {
+      if (rating === "Exceeding" || rating === "Exceptional") {
+        high += 1;
+      }
     }
   }
-  return sharePercent(high, lines.length * 2);
+  return sharePercent(high, lines.length * 4);
 }
 
 function moveCount(counts: Map<Band, number>, band: Band, delta: number) {

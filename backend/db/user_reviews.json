@@ -2,6 +2,8 @@
   {
     "_id": "user-review-person-1",
     "user_id": "person-1",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I took the rollout when the migration date slipped, and I stayed with the cutover so the existing clients never saw a break.",
     "Culture_review": "I put the weekly review back on the calendar and started writing the decision in the channel before we wrapped.",
     "Whats_next_review": "I want to hand the next cutover to someone else and stay on as the backup, not the only person who knows the steps.",
@@ -10,6 +12,8 @@
   {
     "_id": "user-review-person-2",
     "user_id": "person-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I wrote the plan for the platform rewrite and kept us on it when each review tried to reopen the shape.",
     "Culture_review": "I cut the status round out of our reviews so we spend the time on the decision in front of us.",
     "Whats_next_review": "I need to write the plan down well enough that the group can run it when I am in an incident.",
@@ -18,6 +22,8 @@
   {
     "_id": "user-review-person-3",
     "user_id": "person-3",
+    "Craft_score": "Below",
+    "Culture_score": "Developing",
     "Craft_review": "I shipped the settings flows, and I can see now that people could not get through them without help.",
     "Culture_review": "I still wait until after the meeting to say what I think, and by then the decision is already made.",
     "Whats_next_review": "I will bring one sketch to critique before I build, and I will say the concern in the room.",
@@ -26,6 +32,8 @@
   {
     "_id": "user-review-person-4",
     "user_id": "person-4",
+    "Craft_score": "Developing",
+    "Culture_score": "Developing",
     "Craft_review": "I got the billing change out, and I needed a lot of help deciding the shape before I could write it.",
     "Culture_review": "I want to be useful in other people's reviews, and I still disappear in some of them.",
     "Whats_next_review": "I will take the next small change from the written brief alone and bring the design back before I ask for a pairing session.",
@@ -34,6 +42,8 @@
   {
     "_id": "user-review-person-5",
     "user_id": "person-5",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceeding",
     "Craft_review": "I shipped the account migration with a rollback we had already rehearsed, and the on-call team used it once without paging me.",
     "Culture_review": "I try to ask the question that changes the design, not the one that only shows I read the doc.",
     "Whats_next_review": "I want to teach the rollback rehearsal to the rest of the group so it is not only my habit.",
@@ -42,6 +52,8 @@
   {
     "_id": "user-review-person-6",
     "user_id": "person-6",
+    "Craft_score": "Exceptional",
+    "Culture_score": "Exceeding",
     "Craft_review": "I moved us off the shared library and onto a few services we actually own, and other teams have started building on that.",
     "Culture_review": "During the incident weeks I wrote the handoff so Infra and Support could continue without sitting with me.",
     "Whats_next_review": "I will spend the next cycle making the service boundaries obvious to someone who was not in the original reviews.",
@@ -50,6 +62,8 @@
   {
     "_id": "user-review-person-7",
     "user_id": "person-7",
+    "Craft_score": "Strong",
+    "Culture_score": "Below",
     "Craft_review": "I built the reporting views to the brief, with tests, and I did not widen the scope.",
     "Culture_review": "I knew the date was slipping and I did not say it in the room. Someone else had to.",
     "Whats_next_review": "When a date is at risk I will say so in the planning meeting, with what I would cut.",
@@ -58,6 +72,8 @@
   {
     "_id": "user-review-person-8",
     "user_id": "person-8",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceptional",
     "Craft_review": "I ran the authentication incident and kept one timeline so people were not reconstructing it from the channel.",
     "Culture_review": "I have been pushing reviews to end with a decision. They are shorter, and I think they are better.",
     "Whats_next_review": "I will turn the incident timeline into a habit for the whole group, not only the pages I happen to be on.",
@@ -66,6 +82,8 @@
   {
     "_id": "user-review-infra-1",
     "user_id": "infra-1",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I fixed the flaky integration suite instead of rerunning it, and the main branch has stayed green.",
     "Culture_review": "I answered the pages, including on the weekend, and I wrote down what I did before I closed them.",
     "Whats_next_review": "I want someone else to be able to trust the suite without asking me which tests are the noisy ones.",
@@ -74,6 +92,8 @@
   {
     "_id": "user-review-infra-2",
     "user_id": "infra-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Developing",
     "Craft_review": "I wrote the deploy path down so a new person can ship without sitting with me, and I checked it against the pipeline.",
     "Culture_review": "I took two on-call rotations and I missed the third. I know the load is still uneven.",
     "Whats_next_review": "I will take the next full rotation and update the doc when the pipeline changes, not after someone gets stuck.",
@@ -82,6 +102,8 @@
   {
     "_id": "user-review-infra-3",
     "user_id": "infra-3",
+    "Craft_score": "Developing",
+    "Culture_score": "Strong",
     "Craft_review": "I made the service-owner map after the outage, and I still have a few names I am not sure about.",
     "Culture_review": "I have started closing incidents out loud so the channel does not just fade.",
     "Whats_next_review": "I will sit with each owner and correct the map before the next page, not after it.",
@@ -90,6 +112,8 @@
   {
     "_id": "user-review-infra-4",
     "user_id": "infra-4",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Strong",
     "Craft_review": "I turned the incident thread into one page with owners and times, and people are using that page on pages I am not even on.",
     "Culture_review": "I try to keep my messages short when the channel is already loud, because the tone spreads.",
     "Whats_next_review": "I will teach the timeline page to the rest of the rotation so it does not depend on me being the one who is paged.",
@@ -98,6 +122,8 @@
   {
     "_id": "user-review-infra-5",
     "user_id": "infra-5",
+    "Craft_score": "Strong",
+    "Culture_score": "Exceeding",
     "Craft_review": "I paired with Platform on the authentication work so they were not guessing at our side, and the fixes landed in both codebases.",
     "Culture_review": "I write the handoff so Support can see what we already tried and what is still open.",
     "Whats_next_review": "I want the handoff note to be the default at the end of a page, including the pages I do not run.",
@@ -106,6 +132,8 @@
   {
     "_id": "user-review-infra-6",
     "user_id": "infra-6",
+    "Craft_score": "Developing",
+    "Culture_score": "Developing",
     "Craft_review": "I wrote down who owns the two services nobody wanted, and I still do not know what to do with the gaps.",
     "Culture_review": "I asked for help earlier than I used to, and I still wait too long once the channel is already loud.",
     "Whats_next_review": "On the next page I will ask for a second person in the first ten minutes, not after I have been stuck.",
@@ -114,6 +142,8 @@
   {
     "_id": "user-review-design-1",
     "user_id": "design-1",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceeding",
     "Craft_review": "I pushed the core screens until they were the reference, not just a direction we liked in the room.",
     "Culture_review": "I held the critique even when it would have been easier to let a weak flow through.",
     "Whats_next_review": "I want the bar written down so a critique can hold it when I am not the one in the room.",
@@ -122,6 +152,8 @@
   {
     "_id": "user-review-design-2",
     "user_id": "design-2",
+    "Craft_score": "Exceptional",
+    "Culture_score": "Strong",
     "Craft_review": "I redrew the core flows after the research readout so a customer can finish them without a guide.",
     "Culture_review": "I go first in critique and I try to be specific, because the rest of the room follows that tone.",
     "Whats_next_review": "I will pair with the people who have not led a critique yet, so the tone does not depend on me starting.",
@@ -130,6 +162,8 @@
   {
     "_id": "user-review-design-3",
     "user_id": "design-3",
+    "Craft_score": "Strong",
+    "Culture_score": "Developing",
     "Craft_review": "I shipped the component kit, and teams are using it without asking me for a walkthrough.",
     "Culture_review": "I still defend the work before I have really heard the concern. I know I do it.",
     "Whats_next_review": "In the next critique I will write the concern down before I answer it.",
@@ -138,6 +172,8 @@
   {
     "_id": "user-review-research-1",
     "user_id": "research-1",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Strong",
     "Craft_review": "I found the assumption in onboarding that was wrong and brought the evidence in before we locked the build.",
     "Culture_review": "I wrote the disagreement down so the team could act on it, and I named what would have to change.",
     "Whats_next_review": "I will bring the next finding a week earlier, while there is still time to change the plan and not only the copy.",
@@ -146,6 +182,8 @@
   {
     "_id": "user-review-research-2",
     "user_id": "research-2",
+    "Craft_score": "Developing",
+    "Culture_score": "Developing",
     "Craft_review": "I wrote the notes faithfully, and I know the synthesis is still too thin to guide a decision.",
     "Culture_review": "I kept the interviews kind, and I left some of the harder questions for later.",
     "Whats_next_review": "I will add the follow-up question in the interview, not in the notes afterwards.",
@@ -154,6 +192,8 @@
   {
     "_id": "user-review-research-3",
     "user_id": "research-3",
+    "Craft_score": "Strong",
+    "Culture_score": "Below",
     "Craft_review": "I reran the measurement when the first sample was too small, and the second pass is the one I trust.",
     "Culture_review": "When a participant pushed back I let the hard question go, and we still do not know why people leave at the second step.",
     "Whats_next_review": "I will ask that question again, and I will stay with it if the participant is uncomfortable.",
@@ -162,6 +202,8 @@
   {
     "_id": "user-review-north-1",
     "user_id": "north-1",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I shipped the shared kit on the date we had planned, with the handoff notes already in the repo.",
     "Culture_review": "I try to keep critique kind and still say what has to change before we leave.",
     "Whats_next_review": "I will have the other squad lead the next critique so the kit is not only mine to defend.",
@@ -170,6 +212,8 @@
   {
     "_id": "user-review-north-2",
     "user_id": "north-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I closed the handoff gaps that had been open since last cycle, and the checklist is how we start a build now.",
     "Culture_review": "I write the decision in the channel, because that is where people will actually see it.",
     "Whats_next_review": "I will check that the checklist is being used on work I am not on, not only on mine.",
@@ -178,6 +222,8 @@
   {
     "_id": "user-review-south-1",
     "user_id": "south-1",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I held the date by cutting scope in the open, and the team knew what was out.",
     "Culture_review": "I asked before I changed course, so people were not building against a plan I had already left.",
     "Whats_next_review": "I will write the cut list down at the start of the cycle, not only when the date is close.",
@@ -186,6 +232,8 @@
   {
     "_id": "user-review-south-2",
     "user_id": "south-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
     "Craft_review": "I simplified the settings screens until a new customer could finish them without the help center.",
     "Culture_review": "I named the people who did the unglamorous parts in the launch write-up, because it was not only my work.",
     "Whats_next_review": "I will sit with support and see which settings still generate tickets.",
@@ -194,6 +242,8 @@
   {
     "_id": "user-review-support-1",
     "user_id": "support-1",
+    "Craft_score": "Developing",
+    "Culture_score": "Developing",
     "Craft_review": "I keep up with the queue, and I still pass the harder tickets on because I am not sure what to do with them.",
     "Culture_review": "I write down what I tried before I close a ticket, so the next person is not starting over.",
     "Whats_next_review": "I will keep one harder ticket a week and ask for a review of how I handled it.",
@@ -202,9 +252,121 @@
   {
     "_id": "user-review-support-2",
     "user_id": "support-2",
+    "Craft_score": "Developing",
+    "Culture_score": "Developing",
     "Craft_review": "I usually send a request to the right team, and a few bounce because I read them too quickly.",
     "Culture_review": "If I say I will check a ticket tomorrow, I do. I do not want a customer waiting on a promise.",
     "Whats_next_review": "I will slow down on the first read so fewer tickets bounce back to the queue.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-enterprise-1",
+    "user_id": "enterprise-1",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Strong",
+    "Craft_review": "I stayed on the renewal through both rounds of redlines, and I kept the scope where we had agreed it.",
+    "Culture_review": "I pulled the account team into the customer call instead of answering everything myself.",
+    "Whats_next_review": "I want a second person who can run the renewal without me on the line.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-enterprise-2",
+    "user_id": "enterprise-2",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceeding",
+    "Craft_review": "I wrote the proposal so their board could read it without a translator from our side.",
+    "Culture_review": "I put the risks in the doc before the pricing call, and I said them again in the room.",
+    "Whats_next_review": "I will hand the next proposal to a teammate and stay on the review, not the first draft.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-enterprise-3",
+    "user_id": "enterprise-3",
+    "Craft_score": "Strong",
+    "Culture_score": "Exceeding",
+    "Craft_review": "I closed the expansion, and I still needed the specialist to answer the security section.",
+    "Culture_review": "I asked the specialist to join before the customer requested it.",
+    "Whats_next_review": "I will learn the security section well enough to cover it myself next time.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-enterprise-4",
+    "user_id": "enterprise-4",
+    "Craft_score": "Strong",
+    "Culture_score": "Developing",
+    "Craft_review": "I ran discovery and wrote the map, and I left two questions for the next call.",
+    "Culture_review": "I share the notes, and I still send them after people have already started the next task.",
+    "Whats_next_review": "I will send the notes before I leave the call, not at the end of the day.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-enterprise-5",
+    "user_id": "enterprise-5",
+    "Craft_score": "Developing",
+    "Culture_score": "Strong",
+    "Craft_review": "I kept the pilot on the dates, and I am still learning which questions change the deal.",
+    "Culture_review": "I write down what the customer asked so the next call starts from their words.",
+    "Whats_next_review": "I will ask the pricing question in the first half of the call.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-mid-1",
+    "user_id": "mid-1",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
+    "Craft_review": "I made the number for the smaller accounts, and I held the first-year price.",
+    "Culture_review": "I introduce new starters to the account before I step back.",
+    "Whats_next_review": "I want one of those accounts to be theirs alone next quarter.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-mid-2",
+    "user_id": "mid-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Developing",
+    "Craft_review": "I brought the logo back, and the plan is smaller than the one they left.",
+    "Culture_review": "I said the discount was the whole concession, and I still let a second one slip into the order form.",
+    "Whats_next_review": "I will read the order form before it goes out, not after the customer signs.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-mid-3",
+    "user_id": "mid-3",
+    "Craft_score": "Developing",
+    "Culture_score": "Strong",
+    "Craft_review": "I turn inbound into meetings, and I still chase a few that were never going to buy.",
+    "Culture_review": "I put my number in the sheet before the forecast call so people can see it.",
+    "Whats_next_review": "I will say the number out loud in the call, not only in the sheet.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-partner-1",
+    "user_id": "partner-1",
+    "Craft_score": "Developing",
+    "Culture_score": "Strong",
+    "Craft_review": "I signed the partner, and I am still learning which of their leads are worth a meeting.",
+    "Culture_review": "I tell the partner when a lead goes quiet, before they ask me.",
+    "Whats_next_review": "I will write down why a lead is not a fit, so the partner can send a better one.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-partner-2",
+    "user_id": "partner-2",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
+    "Craft_review": "I got the paperwork moving, and I know which terms I cannot change.",
+    "Culture_review": "I missed a check-in, and I booked the next one myself instead of waiting.",
+    "Whats_next_review": "I will keep the check-in on the calendar even in a busy week.",
+    "Timestamps": "2026-03-01T09:00:00Z"
+  },
+  {
+    "_id": "user-review-partner-3",
+    "user_id": "partner-3",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
+    "Craft_review": "I ran the webinar and qualified the list before I handed it to sales.",
+    "Culture_review": "I said the partner's name when I talked about the leads, because they brought the audience.",
+    "Whats_next_review": "I will ask the partner to present half of the next webinar.",
     "Timestamps": "2026-03-01T09:00:00Z"
   }
 ]

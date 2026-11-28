@@ -29,6 +29,10 @@ def engineering_cycle() -> Group:
     return _cycle("cycle-2026")
 
 
+def sales_cycle() -> Group:
+    return _cycle("cycle-sales")
+
+
 def division_cycle() -> Group:
     return _cycle("cycle-division")
 
@@ -73,6 +77,8 @@ def _people(session_managers: dict[str, str]) -> dict[str, Person]:
             craft_justification=str(assessment["Craft_score_justification"]),
             culture_justification=str(assessment["Culture_score_justification"]),
             self_review=SelfReview(
+                craft_rating=Band(str(review["Craft_score"])),
+                culture_rating=Band(str(review["Culture_score"])),
                 craft=str(review["Craft_review"]),
                 culture=str(review["Culture_review"]),
                 whats_next=str(review["Whats_next_review"]),

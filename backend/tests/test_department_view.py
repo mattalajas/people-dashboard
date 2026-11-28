@@ -4,7 +4,7 @@ import urllib.error
 import urllib.request
 
 from calibration.api import serve
-from calibration.store import division_cycle, engineering_cycle
+from calibration.store import division_cycle, engineering_cycle, sales_cycle
 from calibration.model import Band, Group, Person, SelfReview, SessionState
 from calibration.view import department_view_json
 
@@ -20,15 +20,15 @@ def test_engineering_is_open_and_has_no_person_lines() -> None:
     assert department["exceedingShare"] == 33
     assert department["aiSummary"] is None
     assert department["spread"] == [
-        {"band": "Below", "count": 1},
-        {"band": "Developing", "count": 3},
-        {"band": "Strong", "count": 4},
-        {"band": "Exceeding", "count": 3},
-        {"band": "Exceptional", "count": 1},
+        {"band": "Below", "count": 2},
+        {"band": "Developing", "count": 6},
+        {"band": "Strong", "count": 8},
+        {"band": "Exceeding", "count": 6},
+        {"band": "Exceptional", "count": 2},
     ]
 
 
-def test_platform_histogram_counts_both_ratings_for_eight_people() -> None:
+def test_platform_histogram_counts_manager_and_self_ratings() -> None:
     view = department_view_json(engineering_cycle())
     platform = view["groups"][0]
 
@@ -36,12 +36,13 @@ def test_platform_histogram_counts_both_ratings_for_eight_people() -> None:
     assert platform["managerName"] == "Avery Cole"
     assert platform["session"] == "closed"
     assert platform["spread"] == [
-        {"band": "Below", "count": 2},
-        {"band": "Developing", "count": 3},
-        {"band": "Strong", "count": 3},
-        {"band": "Exceeding", "count": 6},
-        {"band": "Exceptional", "count": 2},
+        {"band": "Below", "count": 4},
+        {"band": "Developing", "count": 6},
+        {"band": "Strong", "count": 8},
+        {"band": "Exceeding", "count": 10},
+        {"band": "Exceptional", "count": 4},
     ]
+    assert platform["exceedingShare"] == 44
     assert len(platform["personLines"]) == 8
 
 
@@ -63,7 +64,16 @@ def test_person_lines_have_no_name_and_keep_current_ratings() -> None:
         }
 
     first, second = lines[0], lines[1]
+    assert set(first["selfReview"]) == {
+        "craftRating",
+        "cultureRating",
+        "craft",
+        "culture",
+        "whatsNext",
+    }
     assert first["craftRating"] == "Exceeding"
+    assert first["selfReview"]["craftRating"] == "Strong"
+    assert first["selfReview"]["cultureRating"] == "Strong"
     assert first["ratingChanges"] == [
         {
             "previousCraft": "Developing",
@@ -106,8 +116,18 @@ def test_api_serves_the_department_and_refuses_writes() -> None:
             payload = json.load(response)
             assert response.status == 200
             assert response.headers["Content-Type"] == "application/json"
-        assert payload["department"]["name"] == "Engineering"
-        assert payload["groups"][0]["name"] == "Platform"
+        assert [item["department"]["name"] for item in payload["departments"]] == [
+            "Engineering",
+            "Sales",
+        ]
+        assert payload["departments"][0]["groups"][0]["name"] == "Platform"
+        sales = payload["departments"][1]
+        assert [group["name"] for group in sales["groups"]] == [
+            "Enterprise",
+            "Mid-market",
+            "Partnerships",
+        ]
+        assert [group["flagged"] for group in sales["groups"]] == [True, False, False]
 
         request = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/department",
@@ -141,10 +161,10 @@ def test_engineering_histogram_is_only_the_hidden_teams() -> None:
     assert department["personLines"] == []
     assert department["flagged"] is False
     assert department["spread"] is not None
-    assert sum(band["count"] for band in department["spread"]) == 12
-    assert sum(band["count"] for band in by_name["Platform"]["spread"]) == 16
-    assert by_name["Platform"]["exceedingShare"] == 50
-    assert sum(band["count"] for band in by_name["Infra"]["spread"]) == 12
+    assert sum(band["count"] for band in department["spread"]) == 24
+    assert sum(band["count"] for band in by_name["Platform"]["spread"]) == 32
+    assert by_name["Platform"]["exceedingShare"] == 44
+    assert sum(band["count"] for band in by_name["Infra"]["spread"]) == 24
     assert by_name["Infra"]["exceedingShare"] == 17
     assert by_name["Design"]["exceedingShare"] == 50
     assert by_name["Research"]["exceedingShare"] == 17
@@ -201,8 +221,8 @@ def test_a_department_still_under_five_draws_no_histogram_and_rolls_onward() -> 
     assert department["personLines"] == []
     assert department["spread"] == [
         {"band": "Below", "count": 0},
-        {"band": "Developing", "count": 4},
-        {"band": "Strong", "count": 8},
+        {"band": "Developing", "count": 8},
+        {"band": "Strong", "count": 16},
         {"band": "Exceeding", "count": 0},
         {"band": "Exceptional", "count": 0},
     ]
@@ -222,7 +242,29 @@ def test_a_department_still_under_five_draws_no_histogram_and_rolls_onward() -> 
 
     engineering = department_view_json(engineering_cycle())["department"]
     assert engineering["spread"] is not None
-    assert sum(band["count"] for band in engineering["spread"]) == 12
+    assert sum(band["count"] for band in engineering["spread"]) == 24
+
+
+def test_sales_has_three_teams_and_only_enterprise_is_flagged() -> None:
+    view = department_view_json(sales_cycle())
+    by_name = {group["name"]: group for group in view["groups"]}
+
+    assert view["department"]["name"] == "Sales"
+    assert view["department"]["session"] == "open"
+    assert view["department"]["flagged"] is False
+    assert list(by_name) == ["Enterprise", "Mid-market", "Partnerships"]
+    enterprise = by_name["Enterprise"]
+    assert enterprise["managerName"] == "Robin Blake"
+    assert enterprise["flagged"] is True
+    assert enterprise["exceedingShare"] == 45
+    assert len(enterprise["personLines"]) == 5
+    assert enterprise["personLines"][0]["selfReview"]["craftRating"] == "Exceeding"
+    assert by_name["Mid-market"]["flagged"] is False
+    assert by_name["Mid-market"]["spread"] is None
+    assert len(by_name["Mid-market"]["personLines"]) == 3
+    assert by_name["Partnerships"]["flagged"] is False
+    assert by_name["Partnerships"]["spread"] is None
+    assert len(by_name["Partnerships"]["personLines"]) == 3
 
 
 def test_platform_is_flagged_and_infra_is_not() -> None:
@@ -241,9 +283,9 @@ def test_platform_is_flagged_and_infra_is_not() -> None:
     assert infra["aiSummary"] is None
     assert infra["spread"] == [
         {"band": "Below", "count": 0},
-        {"band": "Developing", "count": 4},
-        {"band": "Strong", "count": 6},
-        {"band": "Exceeding", "count": 2},
+        {"band": "Developing", "count": 8},
+        {"band": "Strong", "count": 12},
+        {"band": "Exceeding", "count": 4},
         {"band": "Exceptional", "count": 0},
     ]
     assert len(infra["personLines"]) == 6
@@ -338,7 +380,13 @@ def _rated(prefix: str, pairs: tuple[tuple[Band, Band], ...]) -> tuple[Person, .
             culture_rating=culture,
             craft_justification="Craft note",
             culture_justification="Culture note",
-            self_review=SelfReview(craft="Own craft", culture="Own culture", whats_next="Next"),
+            self_review=SelfReview(
+                craft_rating=craft,
+                culture_rating=culture,
+                craft="Own craft",
+                culture="Own culture",
+                whats_next="Next",
+            ),
         )
         for index, (craft, culture) in enumerate(pairs)
     )
@@ -352,7 +400,13 @@ def _people(prefix: str, count: int) -> tuple[Person, ...]:
             culture_rating=Band.DEVELOPING,
             craft_justification="Craft note",
             culture_justification="Culture note",
-            self_review=SelfReview(craft="Own craft", culture="Own culture", whats_next="Next"),
+            self_review=SelfReview(
+                craft_rating=Band.STRONG,
+                culture_rating=Band.DEVELOPING,
+                craft="Own craft",
+                culture="Own culture",
+                whats_next="Next",
+            ),
         )
         for index in range(count)
     )
@@ -378,5 +432,5 @@ def test_hidden_spreads_roll_into_the_parent_and_shown_ones_do_not() -> None:
     assert len(by_name["Design"]["personLines"]) == 3
     spread = view["department"]["spread"]
     assert spread is not None
-    assert sum(band["count"] for band in spread) == 12
+    assert sum(band["count"] for band in spread) == 24
     assert view["department"]["personLines"] == []

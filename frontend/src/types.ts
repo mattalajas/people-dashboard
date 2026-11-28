@@ -26,6 +26,8 @@ export type PersonLine = {
   craftJustification: string;
   cultureJustification: string;
   selfReview: {
+    craftRating: Band;
+    cultureRating: Band;
     craft: string;
     culture: string;
     whatsNext: string;

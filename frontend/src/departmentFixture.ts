@@ -1,12 +1,15 @@
 import type { DepartmentView, PersonLine, SpreadBand } from "./types";
 
-function line(
+export function line(
   id: string,
   craftRating: PersonLine["craftRating"],
   cultureRating: PersonLine["cultureRating"],
   craftJustification: string,
   cultureJustification: string,
-  selfReview: PersonLine["selfReview"],
+  selfReview: Omit<PersonLine["selfReview"], "craftRating" | "cultureRating"> & {
+    craftRating?: PersonLine["craftRating"];
+    cultureRating?: PersonLine["cultureRating"];
+  },
   ratingChanges: PersonLine["ratingChanges"] = [],
 ): PersonLine {
   return {
@@ -15,7 +18,13 @@ function line(
     cultureRating,
     craftJustification,
     cultureJustification,
-    selfReview,
+    selfReview: {
+      craftRating: selfReview.craftRating ?? craftRating,
+      cultureRating: selfReview.cultureRating ?? cultureRating,
+      craft: selfReview.craft,
+      culture: selfReview.culture,
+      whatsNext: selfReview.whatsNext,
+    },
     ratingChanges,
   };
 }
@@ -27,27 +36,27 @@ const designSummary =
   "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard.";
 
 const platformSpread: SpreadBand[] = [
-  { band: "Below", count: 2 },
-  { band: "Developing", count: 3 },
-  { band: "Strong", count: 3 },
-  { band: "Exceeding", count: 6 },
-  { band: "Exceptional", count: 2 },
+  { band: "Below", count: 4 },
+  { band: "Developing", count: 6 },
+  { band: "Strong", count: 8 },
+  { band: "Exceeding", count: 10 },
+  { band: "Exceptional", count: 4 },
 ];
 
 const infraSpread: SpreadBand[] = [
   { band: "Below", count: 0 },
-  { band: "Developing", count: 4 },
-  { band: "Strong", count: 6 },
-  { band: "Exceeding", count: 2 },
+  { band: "Developing", count: 8 },
+  { band: "Strong", count: 12 },
+  { band: "Exceeding", count: 4 },
   { band: "Exceptional", count: 0 },
 ];
 
 const engineeringSpread: SpreadBand[] = [
-  { band: "Below", count: 1 },
-  { band: "Developing", count: 3 },
-  { band: "Strong", count: 4 },
-  { band: "Exceeding", count: 3 },
-  { band: "Exceptional", count: 1 },
+  { band: "Below", count: 2 },
+  { band: "Developing", count: 6 },
+  { band: "Strong", count: 8 },
+  { band: "Exceeding", count: 6 },
+  { band: "Exceptional", count: 2 },
 ];
 
 export const departmentView: DepartmentView = {
@@ -66,7 +75,7 @@ export const departmentView: DepartmentView = {
       name: "Platform",
       session: "closed",
       spread: platformSpread,
-      exceedingShare: 50,
+      exceedingShare: 44,
       flagged: true,
       aiSummary: platformSummary,
       managerName: "Avery Cole",
@@ -78,6 +87,7 @@ export const departmentView: DepartmentView = {
           "Took on the rollout after the migration date slipped. They carried the cutover through the last two weekends and kept the existing clients online.",
           "Steadied the team rituals by putting the weekly review back on the calendar and making sure a decision was written down before people left the room.",
           {
+            craftRating: "Strong",
             craft: "I took the rollout when the migration date slipped, and I stayed with the cutover so the existing clients never saw a break.",
             culture: "I put the weekly review back on the calendar and started writing the decision in the channel before we wrapped.",
             whatsNext: "I want to hand the next cutover to someone else and stay on as the backup, not the only person who knows the steps.",
@@ -100,6 +110,7 @@ export const departmentView: DepartmentView = {
           "Set the technical direction for the platform rewrite, and the rest of the group is building against that plan instead of inventing a new one in each review.",
           "Made reviews useful by cutting the status round and asking people to bring a decision rather than a slide.",
           {
+            craftRating: "Strong",
             craft: "I wrote the plan for the platform rewrite and kept us on it when each review tried to reopen the shape.",
             culture: "I cut the status round out of our reviews so we spend the time on the decision in front of us.",
             whatsNext: "I need to write the plan down well enough that the group can run it when I am in an incident.",
@@ -391,8 +402,8 @@ export const departmentView: DepartmentView = {
 
 const divisionSpread: SpreadBand[] = [
   { band: "Below", count: 0 },
-  { band: "Developing", count: 4 },
-  { band: "Strong", count: 8 },
+  { band: "Developing", count: 8 },
+  { band: "Strong", count: 16 },
   { band: "Exceeding", count: 0 },
   { band: "Exceptional", count: 0 },
 ];

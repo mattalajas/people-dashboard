@@ -39,26 +39,30 @@ def _group_json(group: Group) -> dict[str, Any]:
     }
 
 
+def _marks(person: Person) -> tuple[Band, Band, Band, Band]:
+    review = person.self_review
+    return (
+        person.craft_rating,
+        person.culture_rating,
+        review.craft_rating,
+        review.culture_rating,
+    )
+
+
 def _high_marks(people: tuple[Person, ...]) -> int:
-    high = 0
-    for person in people:
-        if person.craft_rating in _HIGH_BANDS:
-            high += 1
-        if person.culture_rating in _HIGH_BANDS:
-            high += 1
-    return high
+    return sum(1 for person in people for mark in _marks(person) if mark in _HIGH_BANDS)
 
 
 def _flagged(people: tuple[Person, ...]) -> bool:
     if not people:
         return False
-    return _high_marks(people) * 5 > len(people) * 4
+    return _high_marks(people) * 5 > len(people) * 8
 
 
 def _exceeding_share(people: tuple[Person, ...]) -> int | None:
     if not people:
         return None
-    total = len(people) * 2
+    total = len(people) * 4
     return (_high_marks(people) * 100 + total // 2) // total
 
 
@@ -67,8 +71,8 @@ def _spread_json(people: tuple[Person, ...]) -> list[dict[str, Any]] | None:
         return None
     counts = {band: 0 for band in Band}
     for person in people:
-        counts[person.craft_rating] += 1
-        counts[person.culture_rating] += 1
+        for mark in _marks(person):
+            counts[mark] += 1
     return [{"band": band.value, "count": counts[band]} for band in Band]
 
 
@@ -80,6 +84,8 @@ def _person_line_json(person: Person) -> dict[str, Any]:
         "craftJustification": person.craft_justification,
         "cultureJustification": person.culture_justification,
         "selfReview": {
+            "craftRating": person.self_review.craft_rating.value,
+            "cultureRating": person.self_review.culture_rating.value,
             "craft": person.self_review.craft,
             "culture": person.self_review.culture,
             "whatsNext": person.self_review.whats_next,

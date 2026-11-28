@@ -18,11 +18,15 @@ def test_documents_follow_the_proposed_collections() -> None:
     assert set(review) == {
         "_id",
         "user_id",
+        "Craft_score",
+        "Culture_score",
         "Craft_review",
         "Culture_review",
         "Whats_next_review",
         "Timestamps",
     }
+    assert review["Craft_score"] == "Strong"
+    assert review["Culture_score"] == "Strong"
     assert review["Craft_review"] == (
         "I took the rollout when the migration date slipped, "
         "and I stayed with the cutover so the existing clients never saw a break."

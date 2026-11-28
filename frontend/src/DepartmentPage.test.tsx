@@ -4,9 +4,11 @@ import { describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { DepartmentPage } from "./DepartmentPage";
 import { departmentView, divisionView, productView } from "./departmentFixture";
+import type { DepartmentView } from "./types";
+import { salesView } from "./salesFixture";
 
-function renderPage() {
-  return render(<DepartmentPage view={departmentView} />);
+function renderPage(views: DepartmentView[] = [departmentView]) {
+  return render(<DepartmentPage views={views} />);
 }
 
 function personLine(justification: string) {
@@ -29,7 +31,7 @@ describe("department page", () => {
     expect(within(engineering).queryByRole("list", { name: "Engineering person lines" })).not.toBeInTheDocument();
     expect(within(engineering).queryByRole("list", { name: "Engineering spread" })).not.toBeInTheDocument();
     const summary = within(engineering).getByRole("list", { name: "Engineering groups" });
-    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("50%");
+    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("44%");
     expect(within(summary).getByText("Design").parentElement).toHaveTextContent("50%");
     expect(within(engineering).getByText("Platform flagged for discussion")).toBeInTheDocument();
     expect(within(engineering).getByText("Design flagged for discussion")).toBeInTheDocument();
@@ -47,7 +49,7 @@ describe("department page", () => {
     expect(screen.queryByText("person-1")).not.toBeInTheDocument();
   });
 
-  it("shows Platform's five-band histogram from both ratings", () => {
+  it("shows Platform's five-band histogram from the manager and self ratings", () => {
     renderPage();
 
     const platform = screen.getByRole("region", { name: "Platform" });
@@ -55,18 +57,18 @@ describe("department page", () => {
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
     const bands = within(spread).getAllByRole("listitem");
     expect(bands.map((band) => band.textContent?.replace(/\s+/g, ""))).toEqual([
-      "Exceptional2·13%",
-      "Exceeding6·38%",
-      "Strong3·19%",
-      "Developing3·19%",
-      "Below2·13%",
+      "Exceptional4·13%",
+      "Exceeding10·31%",
+      "Strong8·25%",
+      "Developing6·19%",
+      "Below4·13%",
     ]);
     expect(within(platform).getByText("Exceeding+")).toBeInTheDocument();
-    expect(within(platform).getByText("50%")).toBeInTheDocument();
+    expect(within(platform).getByText("44%")).toBeInTheDocument();
     expect(within(platform).getByText("The line marks the 40% flag threshold.")).toBeInTheDocument();
   });
 
-  it("labels each person line Employee A onward and keeps the ratings visible", async () => {
+  it("labels each person line Employee A onward and keeps ratings off the header", async () => {
     const user = userEvent.setup();
     renderPage();
 
@@ -79,19 +81,22 @@ describe("department page", () => {
     expect(within(lines[0]).getByText("This history has been changed")).toBeInTheDocument();
     expect(within(lines[2]).queryByText("This history has been changed")).not.toBeInTheDocument();
     expect(within(platform).queryByText("Took on the rollout")).not.toBeInTheDocument();
+    expect(within(lines[0]).queryByText("Craft:")).not.toBeInTheDocument();
+    expect(within(lines[0]).queryByText("Exceeding")).not.toBeInTheDocument();
 
     await user.click(within(platform).getAllByRole("button", { name: "Show review" })[0]);
     const line = personLine("Took on the rollout");
     const manager = within(line).getByRole("region", { name: "Manager review" });
     expect(within(line).getByRole("heading", { name: "Manager review" })).toBeInTheDocument();
-    expect(line.querySelector(".review-ratings")).toHaveTextContent("Craft:");
-    expect(line.querySelector(".review-ratings")).toHaveTextContent("Culture:");
+    expect(line.querySelector(".review-ratings")).toBeNull();
     expect(manager).toHaveTextContent("Craft rating: Exceeding");
     expect(manager).toHaveTextContent("Justification: Took on the rollout");
     expect(manager).toHaveTextContent("Culture rating: Strong");
     expect(manager).toHaveTextContent("Justification: Steadied the team rituals");
 
     const selfReview = within(line).getByRole("region", { name: "Self review" });
+    expect(selfReview).toHaveTextContent("Craft rating: Strong");
+    expect(selfReview).toHaveTextContent("Culture rating: Strong");
     expect(within(selfReview).getByText(/I took the rollout when the migration date slipped/)).toBeInTheDocument();
     expect(within(selfReview).getByText(/I put the weekly review back on the calendar/)).toBeInTheDocument();
     expect(within(selfReview).getByText(/hand the next cutover to someone else/)).toBeInTheDocument();
@@ -113,14 +118,14 @@ describe("department page", () => {
     const firstHistory = within(first).getByRole("region", { name: "Rating changes" });
     await user.click(within(firstHistory).getByRole("button", { name: "Show previous results" }));
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
-    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("4 · 25%");
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("3 · 19%");
+    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("7 · 22%");
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("8 · 25%");
     const people = within(platform).getByText("8 people").closest("p");
     expect(people).toHaveTextContent("Showing results before the change for Employee A.");
-    expect(within(platform).getByText("44%")).toBeInTheDocument();
+    expect(within(platform).getByText("41%")).toBeInTheDocument();
     await user.click(within(firstHistory).getByRole("button", { name: "Show current results" }));
-    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("3 · 19%");
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("3 · 19%");
+    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("6 · 19%");
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("8 · 25%");
     expect(people).not.toHaveTextContent("Showing results before the change for Employee A.");
     expect(within(firstHistory).getByText("Avery Cole · 1 Mar 2026, 08:00")).toBeInTheDocument();
     expect(firstHistory).toHaveTextContent("Craft rating: Developing");
@@ -177,10 +182,10 @@ describe("department page", () => {
     await user.click(within(lines[1]).getByRole("button", { name: "Show previous results" }));
 
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
-    expect(within(spread).getByText("Below").parentElement).toHaveTextContent("2 · 13%");
-    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("4 · 25%");
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("4 · 25%");
-    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("4 · 25%");
+    expect(within(spread).getByText("Below").parentElement).toHaveTextContent("4 · 13%");
+    expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("7 · 22%");
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("9 · 28%");
+    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("8 · 25%");
     expect(within(platform).getByText("38%")).toBeInTheDocument();
     expect(within(platform).getByText("8 people").closest("p")).toHaveTextContent(
       "Showing results before the changes for Employee A and Employee B.",
@@ -244,11 +249,11 @@ describe("department page", () => {
 
     await user.click(within(history).getByRole("button", { name: "Show previous results" }));
     const spread = within(infra).getByRole("list", { name: "Infra spread" });
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("7 · 58%");
-    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("1 · 8%");
-    expect(within(infra).getByText("8%")).toBeInTheDocument();
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("13 · 54%");
+    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("3 · 13%");
+    expect(within(infra).getByText("13%")).toBeInTheDocument();
     expect(within(infra).queryByText("17%")).not.toBeInTheDocument();
-    expect(infraSummary).toHaveTextContent("8%");
+    expect(infraSummary).toHaveTextContent("13%");
     expect(infraSummary).not.toHaveTextContent("17%");
     expect(within(infra).getByText("6 people").closest("p")).toHaveTextContent(
       "Showing results before the change for Employee D.",
@@ -320,7 +325,7 @@ describe("department page", () => {
     const designSummary = within(engineeringSummary).getByText("Design").parentElement;
     expect(designSummary).toHaveTextContent("50%");
     await user.click(within(history).getByRole("button", { name: "Show previous results" }));
-    expect(designSummary).toHaveTextContent("33%");
+    expect(designSummary).toHaveTextContent("42%");
     expect(designSummary).not.toHaveTextContent("50%");
     expect(
       within(screen.getByRole("region", { name: "Engineering" })).queryByText(
@@ -334,7 +339,7 @@ describe("department page", () => {
 
   it("hides a department still under five and carries those ratings to the parent", async () => {
     const user = userEvent.setup();
-    render(<DepartmentPage view={divisionView} />);
+    render(<DepartmentPage views={[divisionView]} />);
 
     const division = screen.getByRole("region", { name: "Division" });
     expect(within(division).getByText("Open")).toBeInTheDocument();
@@ -362,7 +367,7 @@ describe("department page", () => {
 
   it("shows the hidden children on their own page while the department stays under five", async () => {
     const user = userEvent.setup();
-    render(<DepartmentPage view={productView} />);
+    render(<DepartmentPage views={[productView]} />);
 
     const product = screen.getByRole("region", { name: "Product" });
     expect(within(product).queryByRole("list", { name: "Product spread" })).not.toBeInTheDocument();
@@ -400,12 +405,57 @@ describe("department page", () => {
     expect(within(platform).queryByText(/Took on the rollout/)).not.toBeInTheDocument();
   });
 
+  it("swaps between Engineering and Sales, where one Sales team is flagged", async () => {
+    const user = userEvent.setup();
+    renderPage([departmentView, salesView]);
+
+    expect(screen.getByRole("button", { name: "Engineering" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Sales" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("region", { name: "Platform" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Sales" }));
+    expect(screen.queryByRole("region", { name: "Engineering" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Platform" })).not.toBeInTheDocument();
+    const sales = screen.getByRole("region", { name: "Sales" });
+    expect(within(sales).getByText("Open")).toBeInTheDocument();
+    expect(within(sales).getByText("Enterprise flagged for discussion")).toBeInTheDocument();
+    expect(within(sales).queryByText("Mid-market flagged for discussion")).not.toBeInTheDocument();
+    expect(within(sales).queryByText("Partnerships flagged for discussion")).not.toBeInTheDocument();
+
+    const enterprise = screen.getByRole("region", { name: "Enterprise" });
+    expect(within(enterprise).getByText("Robin Blake")).toBeInTheDocument();
+    expect(within(enterprise).getByText("Flagged")).toBeInTheDocument();
+    expect(within(enterprise).getByText("45%")).toBeInTheDocument();
+    expect(within(enterprise).getAllByRole("article", { name: "Person line" })).toHaveLength(5);
+    expect(within(enterprise).getByText("Employee A").closest("article")).not.toHaveTextContent("Exceeding");
+
+    await user.click(within(enterprise).getAllByRole("button", { name: "Show review" })[0]);
+    const review = within(enterprise).getByRole("region", { name: "Self review" });
+    expect(review).toHaveTextContent("Craft rating: Exceeding");
+    expect(review).toHaveTextContent("Culture rating: Strong");
+
+    await user.click(screen.getByRole("button", { name: "Mid-market" }));
+    const midMarket = screen.getByRole("region", { name: "Mid-market" });
+    expect(within(midMarket).queryByText("Flagged")).not.toBeInTheDocument();
+    expect(within(midMarket).getAllByRole("article", { name: "Person line" })).toHaveLength(3);
+    expect(within(midMarket).getByText("Spread not shown because this team has fewer than 5 people.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Partnerships" }));
+    const partnerships = screen.getByRole("region", { name: "Partnerships" });
+    expect(within(partnerships).getAllByRole("article", { name: "Person line" })).toHaveLength(3);
+    expect(within(partnerships).queryByText("Flagged")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Engineering" }));
+    expect(screen.getByRole("region", { name: "Platform" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Enterprise" })).not.toBeInTheDocument();
+  });
+
   it("loads the department from the api", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => departmentView,
+        json: async () => ({ departments: [departmentView, salesView] }),
       }),
     );
 
