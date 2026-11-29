@@ -30,10 +30,12 @@ function viewsFor(views: DepartmentView[], accountId: AccountId): DepartmentView
 
 export function DepartmentPage({ views }: DepartmentPageProps) {
   const [accountId, setAccountId] = useState<AccountId>("people-ops");
+  const [devOpen, setDevOpen] = useState(false);
   const [departmentName, setDepartmentName] = useState(views[0]?.department.name ?? null);
   const [openHistories, setOpenHistories] = useState<string[]>([]);
   const [selectedTeam, setSelectedTeam] = useState(views[0]?.groups[0]?.name ?? null);
   const [applied, setApplied] = useState<AppliedHistory[]>([]);
+  const account = accounts.find((item) => item.id === accountId) ?? accounts[0];
   const visible = viewsFor(views, accountId);
   const view = visible.find((item) => item.department.name === departmentName) ?? visible[0];
   const team = view ? (view.groups.find((group) => group.name === selectedTeam) ?? null) : null;
@@ -68,25 +70,10 @@ export function DepartmentPage({ views }: DepartmentPageProps) {
   }
 
   return (
-    <div className="app-shell">
-      <aside className="dev-sidebar" aria-label="Dev tool">
-        <p className="eyebrow">Dev tool</p>
-        <div className="account-switcher" role="group" aria-label="Accounts">
-          {accounts.map((account) => (
-            <button
-              key={account.id}
-              type="button"
-              className="account-button"
-              aria-pressed={account.id === accountId}
-              onClick={() => selectAccount(account.id)}
-            >
-              {account.label}
-            </button>
-          ))}
-        </div>
-      </aside>
+    <>
       <main className="page">
       <p className="eyebrow">Calibration</p>
+      <p className="viewing-as">Viewing as {account.label}</p>
       {visible.length > 1 ? (
         <div className="department-switcher" role="group" aria-label="Departments">
           {visible.map((item) => (
@@ -153,7 +140,33 @@ export function DepartmentPage({ views }: DepartmentPageProps) {
         </div>
       </div>
       </main>
-    </div>
+      <div className="dev-tool">
+        {devOpen ? (
+          <div className="dev-popover" role="group" aria-label="Accounts">
+            {accounts.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="account-button"
+                aria-pressed={item.id === accountId}
+                onClick={() => selectAccount(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        <button
+          type="button"
+          className="dev-launcher"
+          aria-label="Dev tool"
+          aria-expanded={devOpen}
+          onClick={() => setDevOpen((open) => !open)}
+        >
+          Dev
+        </button>
+      </div>
+    </>
   );
 }
 
