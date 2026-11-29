@@ -30,10 +30,10 @@ export function line(
 }
 
 const platformSummary =
-  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites setting the technical direction, redefining the platform approach, and leading the incident response.";
+  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites setting the technical direction, carrying the rollout, and leading the incident response. Those claims describe scope that grew, not a standard that separates Exceeding from Strong. Two people rate their own craft Strong while the manager rates it Exceeding, and the notes do not say what the self-assessment missed.";
 
 const designSummary =
-  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard.";
+  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. The notes call the work the reference for Engineering, but they do not show a decision that failed the old bar. Moving culture to Exceeding because the critique holds outside Design restates the claim. The manager still has to point at work a Strong rating would not have produced.";
 
 const platformSpread: SpreadBand[] = [
   { band: "Below", count: 4 },

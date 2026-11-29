@@ -64,7 +64,7 @@ For now, just a department view that shows flagged teams and other teams. Each t
             - The team stays visible and is still assessed
         - Every change needs a written response once the manager has proposed
     - Need an AI summary of these flagged teams
-        - Only provide an AI summary for flagged teams. Why were they flagged and any analysis with the manager written evidences
+        - Only provide an AI summary for flagged teams. Summarise the written evidence, then criticise the claims so the manager can show the Exceeding ratings are justified. The summary does not decide the flag
 - People information sits in a database where some fields are more sensitive than others
     - Encrypt particular columns
     - Only provision read privileges to specific users

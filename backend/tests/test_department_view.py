@@ -256,6 +256,7 @@ def test_sales_has_three_teams_and_only_enterprise_is_flagged() -> None:
     enterprise = by_name["Enterprise"]
     assert enterprise["managerName"] == "Robin Blake"
     assert enterprise["flagged"] is True
+    assert "what a Strong seller would have lost" in enterprise["aiSummary"]
     assert enterprise["exceedingShare"] == 45
     assert len(enterprise["personLines"]) == 5
     assert enterprise["personLines"][0]["selfReview"]["craftRating"] == "Exceeding"
@@ -277,7 +278,10 @@ def test_platform_is_flagged_and_infra_is_not() -> None:
     assert platform["aiSummary"] == (
         "More than 40% of the ratings are Exceeding or Exceptional. "
         "The written evidence cites setting the technical direction, "
-        "redefining the platform approach, and leading the incident response."
+        "carrying the rollout, and leading the incident response. "
+        "Those claims describe scope that grew, not a standard that separates Exceeding from Strong. "
+        "Two people rate their own craft Strong while the manager rates it Exceeding, "
+        "and the notes do not say what the self-assessment missed."
     )
     assert infra["flagged"] is False
     assert infra["aiSummary"] is None
@@ -304,7 +308,10 @@ def test_hidden_groups_stay_visible_and_only_design_is_flagged() -> None:
     assert len(design["personLines"]) == 3
     assert design["aiSummary"] == (
         "More than 40% of the ratings are Exceeding or Exceptional. "
-        "The written evidence cites raising the visual bar and holding the critique standard."
+        "The written evidence cites raising the visual bar and holding the critique standard. "
+        "The notes call the work the reference for Engineering, but they do not show a decision that failed the old bar. "
+        "Moving culture to Exceeding because the critique holds outside Design restates the claim. "
+        "The manager still has to point at work a Strong rating would not have produced."
     )
     assert research["session"] == "closed"
     assert research["spread"] is None

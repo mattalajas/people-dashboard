@@ -19,7 +19,7 @@ export const salesView: DepartmentView = {
       spread: [{ band: "Below", count: 0 }, { band: "Developing", count: 3 }, { band: "Strong", count: 8 }, { band: "Exceeding", count: 8 }, { band: "Exceptional", count: 1 }],
       exceedingShare: 45,
       flagged: true,
-      aiSummary: "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites carrying the renewal and holding the commercial line with the customer.",
+      aiSummary: "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites carrying the renewal and closing the expansion without reopening the price. Landing the agreed scope is what the role already requires, and the notes do not say what a Strong seller would have lost. One person is rated Exceptional while rating their own craft Strong, because the specialist still answered the security section.",
       managerName: "Robin Blake",
       personLines: [
         line(

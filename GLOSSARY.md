@@ -59,5 +59,5 @@ A change to one **Rating** made in a **Calibration session** whose **Spread** co
 _Avoid_: Audit log, calibration history
 
 **AI summary**:
-Text that explains a **Flag**, shown on that **Group** even when its **Spread** is hidden. It does not decide the **Flag**.
+Text on a flagged **Group** that summarises the written justifications and criticises the claims, so the **Manager** can show why the Exceeding and Exceptional **Ratings** hold. It does not decide the **Flag**. Shown even when the **Spread** is hidden.
 _Avoid_: AI review, AI decision

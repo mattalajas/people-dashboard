@@ -63,11 +63,7 @@ def test_documents_follow_the_proposed_collections() -> None:
     engineering = next(item for item in calibrations if item["_id"] == "calibration-engineering")
     assert set(platform) == {"_id", "manager_id", "group_reviews", "Ai_review"}
     assert platform["manager_id"] == "manager-platform"
-    assert platform["Ai_review"] == (
-        "More than 40% of the ratings are Exceeding or Exceptional. "
-        "The written evidence cites setting the technical direction, "
-        "redefining the platform approach, and leading the incident response."
-    )
+    assert "do not say what the self-assessment missed" in platform["Ai_review"]
     assert len(platform["group_reviews"]) == 8
     assert set(platform["group_reviews"][0]) == {"User_review_id", "Manager_review_id"}
     assert engineering["group_reviews"] == []

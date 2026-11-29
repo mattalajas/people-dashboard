@@ -208,6 +208,9 @@ describe("department page", () => {
     expect(within(platform).getByRole("region", { name: "Platform AI summary" })).toHaveTextContent(
       "setting the technical direction",
     );
+    expect(within(platform).getByRole("region", { name: "Platform AI summary" })).toHaveTextContent(
+      "do not say what the self-assessment missed",
+    );
 
     await user.click(screen.getByRole("button", { name: "Infra" }));
     expect(screen.queryByRole("region", { name: "Platform" })).not.toBeInTheDocument();
@@ -276,6 +279,9 @@ describe("department page", () => {
     expect(within(design).getByText("Flagged")).toBeInTheDocument();
     expect(within(design).getByRole("region", { name: "Design AI summary" })).toHaveTextContent(
       "raising the visual bar",
+    );
+    expect(within(design).getByRole("region", { name: "Design AI summary" })).toHaveTextContent(
+      "a Strong rating would not have produced",
     );
     expect(within(design).getAllByRole("article", { name: "Person line" })).toHaveLength(3);
     expect(within(design).queryByRole("list", { name: "Design spread" })).not.toBeInTheDocument();
@@ -426,6 +432,9 @@ describe("department page", () => {
     expect(within(enterprise).getByText("Robin Blake")).toBeInTheDocument();
     expect(within(enterprise).getByText("Flagged")).toBeInTheDocument();
     expect(within(enterprise).getByText("45%")).toBeInTheDocument();
+    expect(within(enterprise).getByRole("region", { name: "Enterprise AI summary" })).toHaveTextContent(
+      "what a Strong seller would have lost",
+    );
     expect(within(enterprise).getAllByRole("article", { name: "Person line" })).toHaveLength(5);
     expect(within(enterprise).getByText("Employee A").closest("article")).not.toHaveTextContent("Exceeding");
 
