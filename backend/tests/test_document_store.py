@@ -53,17 +53,19 @@ def test_documents_follow_the_proposed_collections() -> None:
         "Justification",
         "Timestamps",
         "Session",
+        "Changed_by",
     }
-    assert history[0]["Craft_score"] == "Developing"
+    assert history[0]["Craft_score"] == "Exceeding"
     assert history[0]["Culture_score"] == "Strong"
-    assert history[0]["Justification"].startswith("Scope grew")
+    assert history[0]["Justification"].startswith("Platform was flagged")
     assert history[0]["Session"] == "Platform"
+    assert history[0]["Changed_by"] == "people-ops-sloane"
 
     platform = next(item for item in calibrations if item["_id"] == "calibration-platform")
     engineering = next(item for item in calibrations if item["_id"] == "calibration-engineering")
     assert set(platform) == {"_id", "manager_id", "group_reviews", "Ai_review"}
     assert platform["manager_id"] == "manager-platform"
-    assert "do not say what the self-assessment missed" in platform["Ai_review"]
+    assert "no longer supports Exceeding?" in platform["Ai_review"]
     assert len(platform["group_reviews"]) == 8
     assert set(platform["group_reviews"][0]) == {"User_review_id", "Manager_review_id"}
     assert engineering["group_reviews"] == []

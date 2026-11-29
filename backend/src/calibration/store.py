@@ -42,12 +42,7 @@ def _cycle(cycle_id: str) -> Group:
     cycle = next(item for item in cycles if item["_id"] == cycle_id)
     groups = load_collection("groups")
     names = _names()
-    session_managers = {
-        str(group["name"]): names[str(group["manager_id"])]
-        for group in groups
-        if isinstance(group.get("manager_id"), str) and str(group.get("manager_id")) in names
-    }
-    return _group(str(cycle["root_group_id"]), groups, _people(session_managers), _summaries(), names)
+    return _group(str(cycle["root_group_id"]), groups, _people(names), _summaries(), names)
 
 
 def _names() -> dict[str, str]:
@@ -59,7 +54,7 @@ def _names() -> dict[str, str]:
     return names
 
 
-def _people(session_managers: dict[str, str]) -> dict[str, Person]:
+def _people(names: dict[str, str]) -> dict[str, Person]:
     reviews = _index(load_collection("user_reviews"), "user_id")
     assessments = _index(load_collection("manager_reviews"), "user_id")
     people: dict[str, Person] = {}
@@ -83,7 +78,7 @@ def _people(session_managers: dict[str, str]) -> dict[str, Person]:
                 culture=str(review["Culture_review"]),
                 whats_next=str(review["Whats_next_review"]),
             ),
-            rating_changes=_rating_changes(history, craft, culture, session_managers),
+            rating_changes=_rating_changes(history, craft, culture, names),
         )
     return people
 
@@ -92,7 +87,7 @@ def _rating_changes(
     history: list[Any],
     craft: str,
     culture: str,
-    session_managers: dict[str, str],
+    names: dict[str, str],
 ) -> tuple[RatingChange, ...]:
     if not history:
         return ()
@@ -112,15 +107,17 @@ def _rating_changes(
         culture_changed = previous_culture != nxt["Culture_score"]
         if craft_changed == culture_changed:
             raise ValueError("a rating change records one axis")
-        session = str(entry["Session"])
+        changed_by = entry["Changed_by"]
+        if not isinstance(changed_by, str):
+            raise TypeError("Calibration_history Changed_by must be a user id")
         changes.append(
             RatingChange(
                 previous_craft=Band(previous_craft),
                 previous_culture=Band(previous_culture),
                 reason=str(entry["Justification"]),
-                session=session,
+                session=str(entry["Session"]),
                 changed_at=str(entry["Timestamps"]),
-                changed_by=session_managers[session],
+                changed_by=names[changed_by],
             )
         )
     return tuple(changes)

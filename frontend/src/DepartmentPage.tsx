@@ -10,8 +10,8 @@ type AppliedHistory = {
 };
 
 const accounts = [
-  { id: "people-ops", label: "People Ops Admin", departments: null },
-  { id: "partner-engineering", label: "People Partner (Engineering)", departments: ["Engineering"] },
+  { id: "people-ops", label: "Sloane Mercer, People Ops Admin", departments: null },
+  { id: "partner-engineering", label: "Priya Nair, People Partner (Engineering)", departments: ["Engineering"] },
 ] as const;
 
 type AccountId = (typeof accounts)[number]["id"];

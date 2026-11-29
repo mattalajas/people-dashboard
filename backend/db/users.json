@@ -318,5 +318,19 @@
     "manager_id": "manager-partnerships",
     "Team": "Partnerships",
     "Department": "Sales"
+  },
+  {
+    "_id": "people-ops-sloane",
+    "Name": "Sloane Mercer",
+    "manager_id": null,
+    "Team": null,
+    "Department": null
+  },
+  {
+    "_id": "people-partner-priya",
+    "Name": "Priya Nair",
+    "manager_id": null,
+    "Team": null,
+    "Department": "Engineering"
   }
 ]

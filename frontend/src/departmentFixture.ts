@@ -30,17 +30,17 @@ export function line(
 }
 
 const platformSummary =
-  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites setting the technical direction, carrying the rollout, and leading the incident response. Those claims describe scope that grew, not a standard that separates Exceeding from Strong. Two people rate their own craft Strong while the manager rates it Exceeding, and the notes do not say what the self-assessment missed.";
+  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence for the highest ratings cites carrying the settings work through critique and taking the billing change from the brief alone. Which of that work is beyond what a Strong rating already covers? Craft for two other people moved from Exceeding down to Strong after the team was flagged. What in the rollout and the technical direction no longer supports Exceeding?";
 
 const designSummary =
-  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. The notes call the work the reference for Engineering, but they do not show a decision that failed the old bar. Moving culture to Exceeding because the critique holds outside Design restates the claim. The manager still has to point at work a Strong rating would not have produced.";
+  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. Which decision shows the old bar was not enough? Culture moved to Exceeding because the critique holds outside Design. What did that change for a team that is not Design?";
 
 const platformSpread: SpreadBand[] = [
-  { band: "Below", count: 4 },
-  { band: "Developing", count: 6 },
-  { band: "Strong", count: 8 },
-  { band: "Exceeding", count: 10 },
-  { band: "Exceptional", count: 4 },
+  { band: "Below", count: 2 },
+  { band: "Developing", count: 0 },
+  { band: "Strong", count: 10 },
+  { band: "Exceeding", count: 12 },
+  { band: "Exceptional", count: 8 },
 ];
 
 const infraSpread: SpreadBand[] = [
@@ -75,79 +75,77 @@ export const departmentView: DepartmentView = {
       name: "Platform",
       session: "closed",
       spread: platformSpread,
-      exceedingShare: 44,
+      exceedingShare: 63,
       flagged: true,
       aiSummary: platformSummary,
       managerName: "Avery Cole",
       personLines: [
         line(
           "person-1",
-          "Exceeding",
+          "Strong",
           "Strong",
           "Took on the rollout after the migration date slipped. They carried the cutover through the last two weekends and kept the existing clients online.",
           "Steadied the team rituals by putting the weekly review back on the calendar and making sure a decision was written down before people left the room.",
           {
-            craftRating: "Strong",
             craft: "I took the rollout when the migration date slipped, and I stayed with the cutover so the existing clients never saw a break.",
             culture: "I put the weekly review back on the calendar and started writing the decision in the channel before we wrapped.",
             whatsNext: "I want to hand the next cutover to someone else and stay on as the backup, not the only person who knows the steps.",
           },
           [
             {
-              previousCraft: "Developing",
+              previousCraft: "Exceeding",
               previousCulture: "Strong",
-              reason: "Scope grew once the rollout covered the legacy clients as well as the new path. The work I had at Developing is now the standard the rest of the group is following.",
+              reason: "Platform was flagged. The rollout notes describe scope that grew, not a bar above Strong, so craft moves from Exceeding to Strong.",
               session: "Platform",
               changedAt: "2026-03-01T08:00:00Z",
-              changedBy: "Avery Cole",
+              changedBy: "Sloane Mercer",
             },
           ],
         ),
         line(
           "person-2",
-          "Exceeding",
+          "Strong",
           "Strong",
           "Set the technical direction for the platform rewrite, and the rest of the group is building against that plan instead of inventing a new one in each review.",
           "Made reviews useful by cutting the status round and asking people to bring a decision rather than a slide.",
           {
-            craftRating: "Strong",
             craft: "I wrote the plan for the platform rewrite and kept us on it when each review tried to reopen the shape.",
             culture: "I cut the status round out of our reviews so we spend the time on the decision in front of us.",
             whatsNext: "I need to write the plan down well enough that the group can run it when I am in an incident.",
           },
           [
             {
-              previousCraft: "Strong",
+              previousCraft: "Exceeding",
               previousCulture: "Strong",
-              reason: "The technical direction holds up under the questions from Infra and Design. I am moving craft from Strong to Exceeding on that evidence.",
+              reason: "Platform was flagged. The technical direction holds up, and it does not yet separate Exceeding from Strong, so craft moves from Exceeding to Strong.",
               session: "Platform",
               changedAt: "2026-03-01T08:00:00Z",
-              changedBy: "Avery Cole",
+              changedBy: "Sloane Mercer",
             },
           ],
         ),
         line(
           "person-3",
-          "Below",
-          "Developing",
-          "Missed the design bar on the settings work. The flows shipped, but reviewers had to redraw them before a customer could follow them.",
-          "Still learning how to disagree in the room. They raise the concern afterwards, which means the group has already moved on.",
+          "Exceeding",
+          "Exceptional",
+          "Carried the settings work through critique until a customer could follow every flow without a redraw. Other people now copy those flows.",
+          "Raises the disagreement in the room, early enough that the group changes the decision. Reviews in other teams have started the same way.",
           {
-            craft: "I shipped the settings flows, and I can see now that people could not get through them without help.",
-            culture: "I still wait until after the meeting to say what I think, and by then the decision is already made.",
-            whatsNext: "I will bring one sketch to critique before I build, and I will say the concern in the room.",
+            craft: "I took the settings flows through critique until a customer could follow them without help.",
+            culture: "I say the concern in the room now, and the group changes the decision before we leave.",
+            whatsNext: "I want the critique habit to hold when I am not the one in the room.",
           },
         ),
         line(
           "person-4",
-          "Developing",
-          "Developing",
-          "Delivered with guidance on the billing change. The work landed, and they still needed a senior engineer in the design before they could start.",
-          "Warm, still inconsistent in how they show up for other people's reviews. Some weeks they unblock the room, and some weeks they stay quiet until the decision is made.",
+          "Exceptional",
+          "Exceeding",
+          "Took the billing change from the written brief alone and brought the design back before anyone paired with them. The change shipped in that shape.",
+          "Shows up for other people's reviews every week and unblocks the room before the decision is made.",
           {
-            craft: "I got the billing change out, and I needed a lot of help deciding the shape before I could write it.",
-            culture: "I want to be useful in other people's reviews, and I still disappear in some of them.",
-            whatsNext: "I will take the next small change from the written brief alone and bring the design back before I ask for a pairing session.",
+            craft: "I took the billing change from the written brief and brought a design back before I asked for a pairing session.",
+            culture: "I stay in other people's reviews now, and I try to unblock the room before the decision is made.",
+            whatsNext: "I will take the next change at the same size without a brief rewritten for me.",
           },
         ),
         line(
@@ -263,7 +261,7 @@ export const departmentView: DepartmentView = {
               reason: "The shorter incident timeline holds up across the last three pages, not just the one we looked at in the room. I am moving craft from Strong to Exceeding.",
               session: "Infra",
               changedAt: "2026-03-01T08:15:00Z",
-              changedBy: "Riley Shah",
+              changedBy: "Priya Nair",
             },
           ],
         ),
@@ -320,7 +318,7 @@ export const departmentView: DepartmentView = {
               reason: "The critique holds up across Engineering, not only inside Design. I am moving culture from Strong to Exceeding on that.",
               session: "Engineering",
               changedAt: "2026-03-01T08:30:00Z",
-              changedBy: "Jordan Hale",
+              changedBy: "Priya Nair",
             },
           ],
         ),

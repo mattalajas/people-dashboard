@@ -3,7 +3,7 @@
     "_id": "manager-review-person-1",
     "user_id": "person-1",
     "manager_id": "manager-platform",
-    "Craft_score": "Exceeding",
+    "Craft_score": "Strong",
     "Culture_score": "Strong",
     "Craft_score_justification": "Took on the rollout after the migration date slipped. They carried the cutover through the last two weekends and kept the existing clients online.",
     "Culture_score_justification": "Steadied the team rituals by putting the weekly review back on the calendar and making sure a decision was written down before people left the room.",
@@ -11,11 +11,12 @@
     "Timestamps": "2026-03-01T09:00:00Z",
     "Calibration_history": [
       {
-        "Craft_score": "Developing",
+        "Craft_score": "Exceeding",
         "Culture_score": "Strong",
-        "Justification": "Scope grew once the rollout covered the legacy clients as well as the new path. The work I had at Developing is now the standard the rest of the group is following.",
+        "Justification": "Platform was flagged. The rollout notes describe scope that grew, not a bar above Strong, so craft moves from Exceeding to Strong.",
         "Timestamps": "2026-03-01T08:00:00Z",
-        "Session": "Platform"
+        "Session": "Platform",
+        "Changed_by": "people-ops-sloane"
       }
     ]
   },
@@ -23,7 +24,7 @@
     "_id": "manager-review-person-2",
     "user_id": "person-2",
     "manager_id": "manager-platform",
-    "Craft_score": "Exceeding",
+    "Craft_score": "Strong",
     "Culture_score": "Strong",
     "Craft_score_justification": "Set the technical direction for the platform rewrite, and the rest of the group is building against that plan instead of inventing a new one in each review.",
     "Culture_score_justification": "Made reviews useful by cutting the status round and asking people to bring a decision rather than a slide.",
@@ -31,11 +32,12 @@
     "Timestamps": "2026-03-01T09:00:00Z",
     "Calibration_history": [
       {
-        "Craft_score": "Strong",
+        "Craft_score": "Exceeding",
         "Culture_score": "Strong",
-        "Justification": "The technical direction holds up under the questions from Infra and Design. I am moving craft from Strong to Exceeding on that evidence.",
+        "Justification": "Platform was flagged. The technical direction holds up, and it does not yet separate Exceeding from Strong, so craft moves from Exceeding to Strong.",
         "Timestamps": "2026-03-01T08:00:00Z",
-        "Session": "Platform"
+        "Session": "Platform",
+        "Changed_by": "people-ops-sloane"
       }
     ]
   },
@@ -43,10 +45,10 @@
     "_id": "manager-review-person-3",
     "user_id": "person-3",
     "manager_id": "manager-platform",
-    "Craft_score": "Below",
-    "Culture_score": "Developing",
-    "Craft_score_justification": "Missed the design bar on the settings work. The flows shipped, but reviewers had to redraw them before a customer could follow them.",
-    "Culture_score_justification": "Still learning how to disagree in the room. They raise the concern afterwards, which means the group has already moved on.",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceptional",
+    "Craft_score_justification": "Carried the settings work through critique until a customer could follow every flow without a redraw. Other people now copy those flows.",
+    "Culture_score_justification": "Raises the disagreement in the room, early enough that the group changes the decision. Reviews in other teams have started the same way.",
     "Locked": true,
     "Timestamps": "2026-03-01T09:00:00Z",
     "Calibration_history": []
@@ -55,10 +57,10 @@
     "_id": "manager-review-person-4",
     "user_id": "person-4",
     "manager_id": "manager-platform",
-    "Craft_score": "Developing",
-    "Culture_score": "Developing",
-    "Craft_score_justification": "Delivered with guidance on the billing change. The work landed, and they still needed a senior engineer in the design before they could start.",
-    "Culture_score_justification": "Warm, still inconsistent in how they show up for other people's reviews. Some weeks they unblock the room, and some weeks they stay quiet until the decision is made.",
+    "Craft_score": "Exceptional",
+    "Culture_score": "Exceeding",
+    "Craft_score_justification": "Took the billing change from the written brief alone and brought the design back before anyone paired with them. The change shipped in that shape.",
+    "Culture_score_justification": "Shows up for other people's reviews every week and unblocks the room before the decision is made.",
     "Locked": true,
     "Timestamps": "2026-03-01T09:00:00Z",
     "Calibration_history": []
@@ -163,7 +165,8 @@
         "Culture_score": "Strong",
         "Justification": "The shorter incident timeline holds up across the last three pages, not just the one we looked at in the room. I am moving craft from Strong to Exceeding.",
         "Timestamps": "2026-03-01T08:15:00Z",
-        "Session": "Infra"
+        "Session": "Infra",
+        "Changed_by": "people-partner-priya"
       }
     ]
   },
@@ -207,7 +210,8 @@
         "Culture_score": "Strong",
         "Justification": "The critique holds up across Engineering, not only inside Design. I am moving culture from Strong to Exceeding on that.",
         "Timestamps": "2026-03-01T08:30:00Z",
-        "Session": "Engineering"
+        "Session": "Engineering",
+        "Changed_by": "people-partner-priya"
       }
     ]
   },

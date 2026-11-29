@@ -36,13 +36,13 @@ def test_platform_histogram_counts_manager_and_self_ratings() -> None:
     assert platform["managerName"] == "Avery Cole"
     assert platform["session"] == "closed"
     assert platform["spread"] == [
-        {"band": "Below", "count": 4},
-        {"band": "Developing", "count": 6},
-        {"band": "Strong", "count": 8},
-        {"band": "Exceeding", "count": 10},
-        {"band": "Exceptional", "count": 4},
+        {"band": "Below", "count": 2},
+        {"band": "Developing", "count": 0},
+        {"band": "Strong", "count": 10},
+        {"band": "Exceeding", "count": 12},
+        {"band": "Exceptional", "count": 8},
     ]
-    assert platform["exceedingShare"] == 44
+    assert platform["exceedingShare"] == 63
     assert len(platform["personLines"]) == 8
 
 
@@ -71,38 +71,43 @@ def test_person_lines_have_no_name_and_keep_current_ratings() -> None:
         "culture",
         "whatsNext",
     }
-    assert first["craftRating"] == "Exceeding"
+    assert first["craftRating"] == "Strong"
     assert first["selfReview"]["craftRating"] == "Strong"
     assert first["selfReview"]["cultureRating"] == "Strong"
     assert first["ratingChanges"] == [
         {
-            "previousCraft": "Developing",
+            "previousCraft": "Exceeding",
             "previousCulture": "Strong",
-            "reason": "Scope grew once the rollout covered the legacy clients as well as the new path. The work I had at Developing is now the standard the rest of the group is following.",
+            "reason": "Platform was flagged. The rollout notes describe scope that grew, not a bar above Strong, so craft moves from Exceeding to Strong.",
             "session": "Platform",
             "changedAt": "2026-03-01T08:00:00Z",
-            "changedBy": "Avery Cole",
+            "changedBy": "Sloane Mercer",
         }
     ]
     assert "new" not in first["ratingChanges"][0]
+    assert second["craftRating"] == "Strong"
     assert second["cultureRating"] == "Strong"
     assert second["ratingChanges"] == [
         {
-            "previousCraft": "Strong",
+            "previousCraft": "Exceeding",
             "previousCulture": "Strong",
-            "reason": "The technical direction holds up under the questions from Infra and Design. I am moving craft from Strong to Exceeding on that evidence.",
+            "reason": "Platform was flagged. The technical direction holds up, and it does not yet separate Exceeding from Strong, so craft moves from Exceeding to Strong.",
             "session": "Platform",
             "changedAt": "2026-03-01T08:00:00Z",
-            "changedBy": "Avery Cole",
+            "changedBy": "Sloane Mercer",
         }
     ]
+    assert lines[2]["craftRating"] == "Exceeding"
+    assert lines[2]["cultureRating"] == "Exceptional"
     assert lines[2]["ratingChanges"] == []
+    assert lines[3]["craftRating"] == "Exceptional"
+    assert lines[3]["cultureRating"] == "Exceeding"
     assert lines[2]["craftJustification"] == (
-        "Missed the design bar on the settings work. The flows shipped, "
-        "but reviewers had to redraw them before a customer could follow them."
+        "Carried the settings work through critique until a customer could follow every flow without a redraw. "
+        "Other people now copy those flows."
     )
     assert lines[2]["selfReview"]["whatsNext"] == (
-        "I will bring one sketch to critique before I build, and I will say the concern in the room."
+        "I want the critique habit to hold when I am not the one in the room."
     )
 
 
@@ -163,7 +168,7 @@ def test_engineering_histogram_is_only_the_hidden_teams() -> None:
     assert department["spread"] is not None
     assert sum(band["count"] for band in department["spread"]) == 24
     assert sum(band["count"] for band in by_name["Platform"]["spread"]) == 32
-    assert by_name["Platform"]["exceedingShare"] == 44
+    assert by_name["Platform"]["exceedingShare"] == 63
     assert sum(band["count"] for band in by_name["Infra"]["spread"]) == 24
     assert by_name["Infra"]["exceedingShare"] == 17
     assert by_name["Design"]["exceedingShare"] == 50
@@ -187,7 +192,7 @@ def test_infra_craft_rose_from_strong_to_exceeding() -> None:
             "reason": "The shorter incident timeline holds up across the last three pages, not just the one we looked at in the room. I am moving craft from Strong to Exceeding.",
             "session": "Infra",
             "changedAt": "2026-03-01T08:15:00Z",
-            "changedBy": "Riley Shah",
+            "changedBy": "Priya Nair",
         }
     ]
 
@@ -206,7 +211,7 @@ def test_engineering_session_change_appears_on_the_design_person_line() -> None:
             "reason": "The critique holds up across Engineering, not only inside Design. I am moving culture from Strong to Exceeding on that.",
             "session": "Engineering",
             "changedAt": "2026-03-01T08:30:00Z",
-            "changedBy": "Jordan Hale",
+            "changedBy": "Priya Nair",
         }
     ]
     assert view["department"]["personLines"] == []
@@ -256,7 +261,7 @@ def test_sales_has_three_teams_and_only_enterprise_is_flagged() -> None:
     enterprise = by_name["Enterprise"]
     assert enterprise["managerName"] == "Robin Blake"
     assert enterprise["flagged"] is True
-    assert "what a Strong seller would have lost" in enterprise["aiSummary"]
+    assert "What would a Strong seller have lost" in enterprise["aiSummary"]
     assert enterprise["exceedingShare"] == 45
     assert len(enterprise["personLines"]) == 5
     assert enterprise["personLines"][0]["selfReview"]["craftRating"] == "Exceeding"
@@ -277,11 +282,11 @@ def test_platform_is_flagged_and_infra_is_not() -> None:
     assert platform["flagged"] is True
     assert platform["aiSummary"] == (
         "More than 40% of the ratings are Exceeding or Exceptional. "
-        "The written evidence cites setting the technical direction, "
-        "carrying the rollout, and leading the incident response. "
-        "Those claims describe scope that grew, not a standard that separates Exceeding from Strong. "
-        "Two people rate their own craft Strong while the manager rates it Exceeding, "
-        "and the notes do not say what the self-assessment missed."
+        "The written evidence for the highest ratings cites carrying the settings work through critique "
+        "and taking the billing change from the brief alone. "
+        "Which of that work is beyond what a Strong rating already covers? "
+        "Craft for two other people moved from Exceeding down to Strong after the team was flagged. "
+        "What in the rollout and the technical direction no longer supports Exceeding?"
     )
     assert infra["flagged"] is False
     assert infra["aiSummary"] is None
@@ -309,9 +314,9 @@ def test_hidden_groups_stay_visible_and_only_design_is_flagged() -> None:
     assert design["aiSummary"] == (
         "More than 40% of the ratings are Exceeding or Exceptional. "
         "The written evidence cites raising the visual bar and holding the critique standard. "
-        "The notes call the work the reference for Engineering, but they do not show a decision that failed the old bar. "
-        "Moving culture to Exceeding because the critique holds outside Design restates the claim. "
-        "The manager still has to point at work a Strong rating would not have produced."
+        "Which decision shows the old bar was not enough? "
+        "Culture moved to Exceeding because the critique holds outside Design. "
+        "What did that change for a team that is not Design?"
     )
     assert research["session"] == "closed"
     assert research["spread"] is None

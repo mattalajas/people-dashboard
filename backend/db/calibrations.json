@@ -42,7 +42,7 @@
         "Manager_review_id": "manager-review-person-8"
       }
     ],
-    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites setting the technical direction, carrying the rollout, and leading the incident response. Those claims describe scope that grew, not a standard that separates Exceeding from Strong. Two people rate their own craft Strong while the manager rates it Exceeding, and the notes do not say what the self-assessment missed."
+    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence for the highest ratings cites carrying the settings work through critique and taking the billing change from the brief alone. Which of that work is beyond what a Strong rating already covers? Craft for two other people moved from Exceeding down to Strong after the team was flagged. What in the rollout and the technical direction no longer supports Exceeding?"
   },
   {
     "_id": "calibration-infra",
@@ -92,7 +92,7 @@
         "Manager_review_id": "manager-review-design-3"
       }
     ],
-    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. The notes call the work the reference for Engineering, but they do not show a decision that failed the old bar. Moving culture to Exceeding because the critique holds outside Design restates the claim. The manager still has to point at work a Strong rating would not have produced."
+    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. Which decision shows the old bar was not enough? Culture moved to Exceeding because the critique holds outside Design. What did that change for a team that is not Design?"
   },
   {
     "_id": "calibration-research",
@@ -201,7 +201,7 @@
         "Manager_review_id": "manager-review-enterprise-5"
       }
     ],
-    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites carrying the renewal and closing the expansion without reopening the price. Landing the agreed scope is what the role already requires, and the notes do not say what a Strong seller would have lost. One person is rated Exceptional while rating their own craft Strong, because the specialist still answered the security section."
+    "Ai_review": "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites carrying the renewal and closing the expansion without reopening the price. What would a Strong seller have lost on either of those? One person is rated Exceptional while rating their own craft Strong, because the specialist still answered the security section. What did that person do beyond bringing the specialist in?"
   },
   {
     "_id": "calibration-mid-market",

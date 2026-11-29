@@ -17,8 +17,16 @@ One **Group**'s turn in a **Cycle**. It is open or closed. A parent **Group**'s 
 _Avoid_: Calibration bundle, review round
 
 **Manager**:
-The person someone reports to. The reporting line does not decide which **Group** calibrates them.
+The person someone reports to. The reporting line does not decide which **Group** calibrates them. While their **Calibration session** is open, they are the one who changes a **Rating**.
 _Avoid_: Calibration owner, people manager
+
+**People Ops admin**:
+A person who sees every **Group** and can change a **Rating** after its **Manager** has closed the **Calibration session**.
+_Avoid_: HR admin, superuser
+
+**People Partner**:
+A person who sees one portfolio of **Groups** and can change a **Rating** after its **Manager** has closed the **Calibration session**.
+_Avoid_: HR partner, business partner
 
 ## Reviews
 
@@ -55,9 +63,9 @@ A **Group** whose own **Spread** has more than 40% of its **Ratings** at Exceedi
 _Avoid_: AI flag, alert
 
 **Rating change**:
-A change to one **Rating** made in a **Calibration session** whose **Spread** contains that person. It keeps both previous **Ratings**, the written reason, when it changed, and the **Manager** of that session. The **Manager assessment** shows the current **Ratings**.
+A change to one **Rating**, made by the **Manager** while their **Calibration session** is open, and by a **People Ops admin** or a **People Partner** after that **Manager** has closed it. It keeps both previous **Ratings**, the written reason, when it changed, and who made it.
 _Avoid_: Audit log, calibration history
 
 **AI summary**:
-Text on a flagged **Group** that summarises the written justifications and criticises the claims, so the **Manager** can show why the Exceeding and Exceptional **Ratings** hold. It does not decide the **Flag**. Shown even when the **Spread** is hidden.
+Text on a flagged **Group** that summarises the written justifications and asks a few questions the **Manager** can answer to show why the Exceeding and Exceptional **Ratings** hold. It does not decide the **Flag**, and it is shown even when the **Spread** is hidden.
 _Avoid_: AI review, AI decision

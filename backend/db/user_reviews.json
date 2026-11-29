@@ -22,21 +22,21 @@
   {
     "_id": "user-review-person-3",
     "user_id": "person-3",
-    "Craft_score": "Below",
-    "Culture_score": "Developing",
-    "Craft_review": "I shipped the settings flows, and I can see now that people could not get through them without help.",
-    "Culture_review": "I still wait until after the meeting to say what I think, and by then the decision is already made.",
-    "Whats_next_review": "I will bring one sketch to critique before I build, and I will say the concern in the room.",
+    "Craft_score": "Exceeding",
+    "Culture_score": "Exceptional",
+    "Craft_review": "I took the settings flows through critique until a customer could follow them without help.",
+    "Culture_review": "I say the concern in the room now, and the group changes the decision before we leave.",
+    "Whats_next_review": "I want the critique habit to hold when I am not the one in the room.",
     "Timestamps": "2026-03-01T09:00:00Z"
   },
   {
     "_id": "user-review-person-4",
     "user_id": "person-4",
-    "Craft_score": "Developing",
-    "Culture_score": "Developing",
-    "Craft_review": "I got the billing change out, and I needed a lot of help deciding the shape before I could write it.",
-    "Culture_review": "I want to be useful in other people's reviews, and I still disappear in some of them.",
-    "Whats_next_review": "I will take the next small change from the written brief alone and bring the design back before I ask for a pairing session.",
+    "Craft_score": "Exceptional",
+    "Culture_score": "Exceeding",
+    "Craft_review": "I took the billing change from the written brief and brought a design back before I asked for a pairing session.",
+    "Culture_review": "I stay in other people's reviews now, and I try to unblock the room before the decision is made.",
+    "Whats_next_review": "I will take the next change at the same size without a brief rewritten for me.",
     "Timestamps": "2026-03-01T09:00:00Z"
   },
   {

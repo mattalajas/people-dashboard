@@ -64,7 +64,7 @@ For now, just a department view that shows flagged teams and other teams. Each t
             - The team stays visible and is still assessed
         - Every change needs a written response once the manager has proposed
     - Need an AI summary of these flagged teams
-        - Only provide an AI summary for flagged teams. Summarise the written evidence, then criticise the claims so the manager can show the Exceeding ratings are justified. The summary does not decide the flag
+        - Only provide an AI summary for flagged teams. Summarise the written evidence, then ask a few fair questions so the manager can show the Exceeding ratings are justified. The summary does not decide the flag
 - People information sits in a database where some fields are more sensitive than others
     - Encrypt particular columns
     - Only provision read privileges to specific users
@@ -88,7 +88,7 @@ Allow managers to edit the rating with a reason. All edits and changes must be a
     - People Partners see only their portfolio
 - Current calibration process
     - Calibration runs in levels. A higher group level only opens once every group below its level has closed
-    - Changes must be audited in a group sheet. Only managers of that current group can calibrate their teams scores
+    - Changes must be audited in a group sheet. Only the manager can change ratings while their session is open. Once they have closed it, a People Ops admin or a People Partner makes later changes, and the history names that person
     - For this mockup, focus on the department level, but design must be able to stack different levels of groups needing calibration
 
 ## Technical foundations
