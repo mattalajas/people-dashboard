@@ -9,17 +9,45 @@ type AppliedHistory = {
   previousCulture: Band;
 };
 
+const accounts = [
+  { id: "people-ops", label: "People Ops Admin", departments: null },
+  { id: "partner-engineering", label: "People Partner (Engineering)", departments: ["Engineering"] },
+] as const;
+
+type AccountId = (typeof accounts)[number]["id"];
+
 type DepartmentPageProps = {
   views: DepartmentView[];
 };
 
+function viewsFor(views: DepartmentView[], accountId: AccountId): DepartmentView[] {
+  const account = accounts.find((item) => item.id === accountId) ?? accounts[0];
+  if (!account.departments) {
+    return views;
+  }
+  return views.filter((item) => account.departments.some((name) => name === item.department.name));
+}
+
 export function DepartmentPage({ views }: DepartmentPageProps) {
+  const [accountId, setAccountId] = useState<AccountId>("people-ops");
   const [departmentName, setDepartmentName] = useState(views[0]?.department.name ?? null);
   const [openHistories, setOpenHistories] = useState<string[]>([]);
   const [selectedTeam, setSelectedTeam] = useState(views[0]?.groups[0]?.name ?? null);
   const [applied, setApplied] = useState<AppliedHistory[]>([]);
-  const view = views.find((item) => item.department.name === departmentName) ?? views[0];
+  const visible = viewsFor(views, accountId);
+  const view = visible.find((item) => item.department.name === departmentName) ?? visible[0];
   const team = view ? (view.groups.find((group) => group.name === selectedTeam) ?? null) : null;
+
+  function selectAccount(nextId: AccountId) {
+    const nextViews = viewsFor(views, nextId);
+    setAccountId(nextId);
+    if (!nextViews.some((item) => item.department.name === departmentName)) {
+      setDepartmentName(nextViews[0]?.department.name ?? null);
+      setSelectedTeam(nextViews[0]?.groups[0]?.name ?? null);
+      setOpenHistories([]);
+      setApplied([]);
+    }
+  }
 
   function toggleHistory(id: string) {
     setOpenHistories((current) =>
@@ -40,11 +68,28 @@ export function DepartmentPage({ views }: DepartmentPageProps) {
   }
 
   return (
-    <main className="page">
+    <div className="app-shell">
+      <aside className="dev-sidebar" aria-label="Dev tool">
+        <p className="eyebrow">Dev tool</p>
+        <div className="account-switcher" role="group" aria-label="Accounts">
+          {accounts.map((account) => (
+            <button
+              key={account.id}
+              type="button"
+              className="account-button"
+              aria-pressed={account.id === accountId}
+              onClick={() => selectAccount(account.id)}
+            >
+              {account.label}
+            </button>
+          ))}
+        </div>
+      </aside>
+      <main className="page">
       <p className="eyebrow">Calibration</p>
-      {views.length > 1 ? (
+      {visible.length > 1 ? (
         <div className="department-switcher" role="group" aria-label="Departments">
-          {views.map((item) => (
+          {visible.map((item) => (
             <button
               key={item.department.name}
               type="button"
@@ -107,7 +152,8 @@ export function DepartmentPage({ views }: DepartmentPageProps) {
           ) : null}
         </div>
       </div>
-    </main>
+      </main>
+    </div>
   );
 }
 

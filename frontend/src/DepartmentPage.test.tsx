@@ -450,6 +450,33 @@ describe("department page", () => {
     expect(screen.queryByRole("region", { name: "Enterprise" })).not.toBeInTheDocument();
   });
 
+  it("lets People Ops see Sales and hides it from the Engineering People Partner", async () => {
+    const user = userEvent.setup();
+    renderPage([departmentView, salesView]);
+
+    const devTool = screen.getByRole("complementary", { name: "Dev tool" });
+    expect(within(devTool).getByRole("button", { name: "People Ops Admin" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(devTool).getByRole("button", { name: "People Partner (Engineering)" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByRole("button", { name: "Sales" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Sales" }));
+    expect(screen.getByRole("region", { name: "Sales" })).toBeInTheDocument();
+
+    await user.click(within(devTool).getByRole("button", { name: "People Partner (Engineering)" }));
+    expect(screen.queryByRole("button", { name: "Sales" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Sales" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Enterprise" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Engineering" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Platform" })).toBeInTheDocument();
+
+    await user.click(within(devTool).getByRole("button", { name: "People Ops Admin" }));
+    expect(screen.getByRole("button", { name: "Sales" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Sales" })).not.toBeInTheDocument();
+  });
+
   it("loads the department from the api", async () => {
     vi.stubGlobal(
       "fetch",
