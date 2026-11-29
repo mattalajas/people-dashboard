@@ -31,7 +31,7 @@ describe("department page", () => {
     expect(within(engineering).queryByRole("list", { name: "Engineering person lines" })).not.toBeInTheDocument();
     expect(within(engineering).queryByRole("list", { name: "Engineering spread" })).not.toBeInTheDocument();
     const summary = within(engineering).getByRole("list", { name: "Engineering groups" });
-    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("63%");
+    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("50%");
     expect(within(summary).getByText("Design").parentElement).toHaveTextContent("50%");
     expect(within(engineering).getByText("Platform flagged for discussion")).toBeInTheDocument();
     expect(within(engineering).getByText("Design flagged for discussion")).toBeInTheDocument();
@@ -57,14 +57,14 @@ describe("department page", () => {
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
     const bands = within(spread).getAllByRole("listitem");
     expect(bands.map((band) => band.textContent?.replace(/\s+/g, ""))).toEqual([
-      "Exceptional8·25%",
-      "Exceeding12·38%",
-      "Strong10·31%",
+      "Exceptional6·19%",
+      "Exceeding10·31%",
+      "Strong14·44%",
       "Developing0·0%",
       "Below2·6%",
     ]);
     expect(within(platform).getByText("Exceeding+")).toBeInTheDocument();
-    expect(within(platform).getByText("63%")).toBeInTheDocument();
+    expect(within(platform).getByText("50%")).toBeInTheDocument();
     expect(within(platform).getByText("The line marks the 40% flag threshold.")).toBeInTheDocument();
   });
 
@@ -118,14 +118,14 @@ describe("department page", () => {
     const firstHistory = within(first).getByRole("region", { name: "Rating changes" });
     await user.click(within(firstHistory).getByRole("button", { name: "Show previous results" }));
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("9 · 28%");
-    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("13 · 41%");
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("13 · 41%");
+    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("11 · 34%");
     const people = within(platform).getByText("8 people").closest("p");
     expect(people).toHaveTextContent("Showing results before the change for Employee A.");
-    expect(within(platform).getByText("66%")).toBeInTheDocument();
+    expect(within(platform).getByText("53%")).toBeInTheDocument();
     await user.click(within(firstHistory).getByRole("button", { name: "Show current results" }));
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("10 · 31%");
-    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("12 · 38%");
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("14 · 44%");
+    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("10 · 31%");
     expect(people).not.toHaveTextContent("Showing results before the change for Employee A.");
     expect(within(firstHistory).getByText("Sloane Mercer · 1 Mar 2026, 08:00")).toBeInTheDocument();
     expect(firstHistory).toHaveTextContent("Craft rating: Exceeding");
@@ -184,9 +184,9 @@ describe("department page", () => {
     const spread = within(platform).getByRole("list", { name: "Platform spread" });
     expect(within(spread).getByText("Below").parentElement).toHaveTextContent("2 · 6%");
     expect(within(spread).getByText("Developing").parentElement).toHaveTextContent("0 · 0%");
-    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("8 · 25%");
-    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("14 · 44%");
-    expect(within(platform).getByText("69%")).toBeInTheDocument();
+    expect(within(spread).getByText("Strong").parentElement).toHaveTextContent("12 · 38%");
+    expect(within(spread).getByText("Exceeding").parentElement).toHaveTextContent("12 · 38%");
+    expect(within(platform).getByText("56%")).toBeInTheDocument();
     expect(within(platform).getByText("8 people").closest("p")).toHaveTextContent(
       "Showing results before the changes for Employee A and Employee B.",
     );
@@ -196,7 +196,7 @@ describe("department page", () => {
     const summary = within(screen.getByRole("region", { name: "Engineering" })).getByRole("list", {
       name: "Engineering groups",
     });
-    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("69%");
+    expect(within(summary).getByText("Platform").parentElement).toHaveTextContent("56%");
   });
 
   it("shows Platform flagged with an AI summary, and Infra with neither", async () => {
@@ -209,7 +209,10 @@ describe("department page", () => {
       "carrying the settings work through critique",
     );
     expect(within(platform).getByRole("region", { name: "Platform AI summary" })).toHaveTextContent(
-      "no longer supports Exceeding",
+      "What in the notes separates Exceeding from Exceptional?",
+    );
+    expect(within(platform).getByRole("region", { name: "Platform AI summary" })).not.toHaveTextContent(
+      "flagged",
     );
 
     await user.click(screen.getByRole("button", { name: "Infra" }));

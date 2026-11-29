@@ -65,7 +65,8 @@ def test_documents_follow_the_proposed_collections() -> None:
     engineering = next(item for item in calibrations if item["_id"] == "calibration-engineering")
     assert set(platform) == {"_id", "manager_id", "group_reviews", "Ai_review"}
     assert platform["manager_id"] == "manager-platform"
-    assert "no longer supports Exceeding?" in platform["Ai_review"]
+    assert "What in the notes separates Exceeding from Exceptional?" in platform["Ai_review"]
+    assert "flagged" not in platform["Ai_review"]
     assert len(platform["group_reviews"]) == 8
     assert set(platform["group_reviews"][0]) == {"User_review_id", "Manager_review_id"}
     assert engineering["group_reviews"] == []

@@ -30,7 +30,7 @@ export function line(
 }
 
 const platformSummary =
-  "More than 40% of the ratings are Exceeding or Exceptional. The written evidence for the highest ratings cites carrying the settings work through critique and taking the billing change from the brief alone. Which of that work is beyond what a Strong rating already covers? Craft for two other people moved from Exceeding down to Strong after the team was flagged. What in the rollout and the technical direction no longer supports Exceeding?";
+  "More than 40% of the ratings are Exceeding or Exceptional. The manager and self reviews for those ratings cite carrying the settings work through critique, shipping the account migration with a rollback, moving onto owned services, and leading the authentication incident. Which of those is beyond what a Strong rating already covers? The manager rating and the self rating agree on each of them. What in the notes separates Exceeding from Exceptional?";
 
 const designSummary =
   "More than 40% of the ratings are Exceeding or Exceptional. The written evidence cites raising the visual bar and holding the critique standard. Which decision shows the old bar was not enough? Culture moved to Exceeding because the critique holds outside Design. What did that change for a team that is not Design?";
@@ -38,9 +38,9 @@ const designSummary =
 const platformSpread: SpreadBand[] = [
   { band: "Below", count: 2 },
   { band: "Developing", count: 0 },
-  { band: "Strong", count: 10 },
-  { band: "Exceeding", count: 12 },
-  { band: "Exceptional", count: 8 },
+  { band: "Strong", count: 14 },
+  { band: "Exceeding", count: 10 },
+  { band: "Exceptional", count: 6 },
 ];
 
 const infraSpread: SpreadBand[] = [
@@ -75,7 +75,7 @@ export const departmentView: DepartmentView = {
       name: "Platform",
       session: "closed",
       spread: platformSpread,
-      exceedingShare: 63,
+      exceedingShare: 50,
       flagged: true,
       aiSummary: platformSummary,
       managerName: "Avery Cole",
@@ -138,13 +138,13 @@ export const departmentView: DepartmentView = {
         ),
         line(
           "person-4",
-          "Exceptional",
-          "Exceeding",
-          "Took the billing change from the written brief alone and brought the design back before anyone paired with them. The change shipped in that shape.",
-          "Shows up for other people's reviews every week and unblocks the room before the decision is made.",
+          "Strong",
+          "Strong",
+          "Shipped the billing change from the written brief. The work is careful, the tests are there, and the scope stayed inside what was asked.",
+          "Shows up for other people's reviews and helps the room reach a decision.",
           {
-            craft: "I took the billing change from the written brief and brought a design back before I asked for a pairing session.",
-            culture: "I stay in other people's reviews now, and I try to unblock the room before the decision is made.",
+            craft: "I shipped the billing change from the written brief, with tests, and I kept the scope inside what was asked.",
+            culture: "I stay for other people's reviews and try to help the room reach a decision.",
             whatsNext: "I will take the next change at the same size without a brief rewritten for me.",
           },
         ),

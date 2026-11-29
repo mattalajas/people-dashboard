@@ -38,11 +38,11 @@ def test_platform_histogram_counts_manager_and_self_ratings() -> None:
     assert platform["spread"] == [
         {"band": "Below", "count": 2},
         {"band": "Developing", "count": 0},
-        {"band": "Strong", "count": 10},
-        {"band": "Exceeding", "count": 12},
-        {"band": "Exceptional", "count": 8},
+        {"band": "Strong", "count": 14},
+        {"band": "Exceeding", "count": 10},
+        {"band": "Exceptional", "count": 6},
     ]
-    assert platform["exceedingShare"] == 63
+    assert platform["exceedingShare"] == 50
     assert len(platform["personLines"]) == 8
 
 
@@ -100,8 +100,10 @@ def test_person_lines_have_no_name_and_keep_current_ratings() -> None:
     assert lines[2]["craftRating"] == "Exceeding"
     assert lines[2]["cultureRating"] == "Exceptional"
     assert lines[2]["ratingChanges"] == []
-    assert lines[3]["craftRating"] == "Exceptional"
-    assert lines[3]["cultureRating"] == "Exceeding"
+    assert lines[3]["craftRating"] == "Strong"
+    assert lines[3]["cultureRating"] == "Strong"
+    assert lines[3]["selfReview"]["craftRating"] == "Strong"
+    assert lines[3]["selfReview"]["cultureRating"] == "Strong"
     assert lines[2]["craftJustification"] == (
         "Carried the settings work through critique until a customer could follow every flow without a redraw. "
         "Other people now copy those flows."
@@ -168,7 +170,7 @@ def test_engineering_histogram_is_only_the_hidden_teams() -> None:
     assert department["spread"] is not None
     assert sum(band["count"] for band in department["spread"]) == 24
     assert sum(band["count"] for band in by_name["Platform"]["spread"]) == 32
-    assert by_name["Platform"]["exceedingShare"] == 63
+    assert by_name["Platform"]["exceedingShare"] == 50
     assert sum(band["count"] for band in by_name["Infra"]["spread"]) == 24
     assert by_name["Infra"]["exceedingShare"] == 17
     assert by_name["Design"]["exceedingShare"] == 50
@@ -282,12 +284,15 @@ def test_platform_is_flagged_and_infra_is_not() -> None:
     assert platform["flagged"] is True
     assert platform["aiSummary"] == (
         "More than 40% of the ratings are Exceeding or Exceptional. "
-        "The written evidence for the highest ratings cites carrying the settings work through critique "
-        "and taking the billing change from the brief alone. "
-        "Which of that work is beyond what a Strong rating already covers? "
-        "Craft for two other people moved from Exceeding down to Strong after the team was flagged. "
-        "What in the rollout and the technical direction no longer supports Exceeding?"
+        "The manager and self reviews for those ratings cite carrying the settings work through critique, "
+        "shipping the account migration with a rollback, moving onto owned services, "
+        "and leading the authentication incident. "
+        "Which of those is beyond what a Strong rating already covers? "
+        "The manager rating and the self rating agree on each of them. "
+        "What in the notes separates Exceeding from Exceptional?"
     )
+    assert "flagged" not in platform["aiSummary"]
+    assert "moved" not in platform["aiSummary"]
     assert infra["flagged"] is False
     assert infra["aiSummary"] is None
     assert infra["spread"] == [

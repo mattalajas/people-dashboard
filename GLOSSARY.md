@@ -67,5 +67,5 @@ A change to one **Rating**, made by the **Manager** while their **Calibration se
 _Avoid_: Audit log, calibration history
 
 **AI summary**:
-Text on a flagged **Group** that summarises the written justifications and asks a few questions the **Manager** can answer to show why the Exceeding and Exceptional **Ratings** hold. It does not decide the **Flag**, and it is shown even when the **Spread** is hidden.
+Text on a flagged **Group**, shown even when the **Spread** is hidden, that summarises the **Manager assessment** and the **Self review** and asks a few questions about them. It does not use a **Rating change**, and it does not decide the **Flag**.
 _Avoid_: AI review, AI decision

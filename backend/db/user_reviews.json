@@ -32,10 +32,10 @@
   {
     "_id": "user-review-person-4",
     "user_id": "person-4",
-    "Craft_score": "Exceptional",
-    "Culture_score": "Exceeding",
-    "Craft_review": "I took the billing change from the written brief and brought a design back before I asked for a pairing session.",
-    "Culture_review": "I stay in other people's reviews now, and I try to unblock the room before the decision is made.",
+    "Craft_score": "Strong",
+    "Culture_score": "Strong",
+    "Craft_review": "I shipped the billing change from the written brief, with tests, and I kept the scope inside what was asked.",
+    "Culture_review": "I stay for other people's reviews and try to help the room reach a decision.",
     "Whats_next_review": "I will take the next change at the same size without a brief rewritten for me.",
     "Timestamps": "2026-03-01T09:00:00Z"
   },
