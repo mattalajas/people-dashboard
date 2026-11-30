@@ -422,38 +422,22 @@ function PersonLineCard({
         <div className="review-body">
           <h3>Manager review</h3>
           <section className="manager-review" aria-label="Manager review">
-            <div className="rated">
-              <p>
-                <span className="field-label">Craft rating:</span> {line.craftRating}
-              </p>
-              <p>
-                <span className="field-label">Justification:</span> {line.craftJustification}
-              </p>
-            </div>
-            <div className="rated">
-              <p>
-                <span className="field-label">Culture rating:</span> {line.cultureRating}
-              </p>
-              <p>
-                <span className="field-label">Justification:</span> {line.cultureJustification}
-              </p>
-            </div>
+            <RatedRow label="Craft rating:" rating={line.craftRating} justification={line.craftJustification} />
+            <RatedRow label="Culture rating:" rating={line.cultureRating} justification={line.cultureJustification} />
           </section>
           <section className="self-review" aria-label="Self review">
             <h3>Self review</h3>
-            <p>
-              <span className="field-label">Craft rating:</span> {line.selfReview.craftRating}
-            </p>
-            <p>
-              <span className="field-label">Craft:</span> {line.selfReview.craft}
-            </p>
-            <p>
-              <span className="field-label">Culture rating:</span> {line.selfReview.cultureRating}
-            </p>
-            <p>
-              <span className="field-label">Culture:</span> {line.selfReview.culture}
-            </p>
-            <p>
+            <RatedRow
+              label="Craft rating:"
+              rating={line.selfReview.craftRating}
+              justification={line.selfReview.craft}
+            />
+            <RatedRow
+              label="Culture rating:"
+              rating={line.selfReview.cultureRating}
+              justification={line.selfReview.culture}
+            />
+            <p className="whats-next">
               <span className="field-label">What's next:</span> {line.selfReview.whatsNext}
             </p>
           </section>
@@ -475,6 +459,19 @@ function PersonLineCard({
         </div>
       ) : null}
     </article>
+  );
+}
+
+function RatedRow({ label, rating, justification }: { label: string; rating: string; justification: string }) {
+  return (
+    <div className="rated-row">
+      <p>
+        <span className="field-label">{label}</span> {rating}
+      </p>
+      <p>
+        <span className="field-label">Justification:</span> {justification}
+      </p>
+    </div>
   );
 }
 
@@ -522,15 +519,19 @@ function RatingChanges({
                 {active ? "Show current results" : "Show previous results"}
               </button>
             </div>
-            <p>
-              <span className="field-label">Craft rating:</span> {change.previousCraft}
-            </p>
-            <p>
-              <span className="field-label">Culture rating:</span> {change.previousCulture}
-            </p>
-            <p>
-              <span className="field-label">Justification:</span> {change.reason}
-            </p>
+            <div className="rated-row">
+              <div className="rating-column">
+                <p>
+                  <span className="field-label">Craft rating:</span> {change.previousCraft}
+                </p>
+                <p>
+                  <span className="field-label">Culture rating:</span> {change.previousCulture}
+                </p>
+              </div>
+              <p>
+                <span className="field-label">Justification:</span> {change.reason}
+              </p>
+            </div>
           </article>
         );
       })}

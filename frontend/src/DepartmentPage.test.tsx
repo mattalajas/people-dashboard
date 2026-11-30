@@ -19,6 +19,24 @@ function personLine(justification: string) {
   return match;
 }
 
+function paragraphContaining(region: HTMLElement, text: string): HTMLParagraphElement {
+  const match = Array.from(region.querySelectorAll("p")).find((paragraph) => paragraph.textContent?.includes(text));
+  if (!match) {
+    throw new Error(`No paragraph contains ${text}`);
+  }
+  return match;
+}
+
+function expectRatingBesideJustification(region: HTMLElement, rating: string, justification: string) {
+  const ratingNode = paragraphContaining(region, rating);
+  const justificationNode = paragraphContaining(region, justification);
+  const row = ratingNode.parentElement;
+  expect(row).toBe(justificationNode.parentElement);
+  expect(row).toHaveClass("rated-row");
+  expect(row?.children[0]).toBe(ratingNode);
+  expect(row?.children[1]).toBe(justificationNode);
+}
+
 describe("department page", () => {
   it("shows Engineering open, Platform closed, and no way to change a rating", () => {
     renderPage();
@@ -93,12 +111,26 @@ describe("department page", () => {
     expect(manager).toHaveTextContent("Justification: Took on the rollout");
     expect(manager).toHaveTextContent("Culture rating: Strong");
     expect(manager).toHaveTextContent("Justification: Steadied the team rituals");
+    expectRatingBesideJustification(manager, "Craft rating: Strong", "Justification: Took on the rollout");
+    expectRatingBesideJustification(manager, "Culture rating: Strong", "Justification: Steadied the team rituals");
 
     const selfReview = within(line).getByRole("region", { name: "Self review" });
     expect(selfReview).toHaveTextContent("Craft rating: Strong");
     expect(selfReview).toHaveTextContent("Culture rating: Strong");
-    expect(within(selfReview).getByText(/I took the rollout when the migration date slipped/)).toBeInTheDocument();
-    expect(within(selfReview).getByText(/I put the weekly review back on the calendar/)).toBeInTheDocument();
+    expect(selfReview).toHaveTextContent("Justification: I took the rollout when the migration date slipped");
+    expect(selfReview).toHaveTextContent("Justification: I put the weekly review back on the calendar");
+    expect(within(selfReview).queryByText("Craft:")).not.toBeInTheDocument();
+    expect(within(selfReview).queryByText("Culture:")).not.toBeInTheDocument();
+    expectRatingBesideJustification(
+      selfReview,
+      "Craft rating: Strong",
+      "Justification: I took the rollout when the migration date slipped",
+    );
+    expectRatingBesideJustification(
+      selfReview,
+      "Culture rating: Strong",
+      "Justification: I put the weekly review back on the calendar",
+    );
     expect(within(selfReview).getByText(/hand the next cutover to someone else/)).toBeInTheDocument();
     expect(within(line).queryByText("rollout notes")).not.toBeInTheDocument();
   });
@@ -131,6 +163,14 @@ describe("department page", () => {
     expect(firstHistory).toHaveTextContent("Craft rating: Exceeding");
     expect(firstHistory).toHaveTextContent("Culture rating: Strong");
     expect(firstHistory).toHaveTextContent("Justification: Platform was flagged");
+    const historyCraft = paragraphContaining(firstHistory, "Craft rating: Exceeding");
+    const historyJustification = paragraphContaining(firstHistory, "Justification: Platform was flagged");
+    const historyRatings = historyCraft.parentElement;
+    expect(historyRatings).toHaveClass("rating-column");
+    expect(historyRatings?.parentElement).toHaveClass("rated-row");
+    expect(historyRatings?.parentElement?.children[0]).toBe(historyRatings);
+    expect(historyRatings?.parentElement?.children[1]).toBe(historyJustification);
+    expect(paragraphContaining(historyRatings as HTMLElement, "Culture rating: Strong")).toBeInTheDocument();
     expect(within(firstHistory).queryByText("Platform")).not.toBeInTheDocument();
     expect(within(firstHistory).queryByText("New")).not.toBeInTheDocument();
     expect(within(firstHistory).queryByText("Steadier collaboration")).not.toBeInTheDocument();
